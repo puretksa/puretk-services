@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light">
 <meta name="description" content="11 قلم — وكالة إبداعية مستقلة: الهوية والصور والفيديو والموقع والتسويق والعروض. اطلب بكلامك وابدأ بتسليم مجاني.">
 <meta name="theme-color" content="#EDE6D8">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
@@ -11,7 +12,7 @@
 <title>منصة 11 قلم</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=IBM+Plex+Sans:wght@300;400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Reem+Kufi:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=IBM+Plex+Sans:wght@300;400;500;600;700&display=swap">
 <style>
 :root{
   --paper:#EDE6D8;
@@ -24,45 +25,16 @@
   --rule-2:#C2B6A0;
   --dot:#B3261E;
   --dot-soft:#F2D9D4;
-  --ok:#2F6B4F;
-  --ok-soft:#DDEBE2;
-  --warn:#8A6516;
-  --warn-soft:#F3E8CC;
+  --ok:#1C1C1C;
+  --ok-soft:#E2D9C8;
+  --warn:#B3261E;
+  --warn-soft:#F2D9D4;
   --shadow:0 1px 2px rgba(28,28,28,.05), 0 8px 24px -12px rgba(28,28,28,.18);
   --r:10px;
   --ff-d:"Reem Kufi","Noto Kufi Arabic",Georgia,serif;
   --ff-b:"IBM Plex Sans Arabic","IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
 }
-:root[lang="en"]{ --ff-d:"IBM Plex Sans","Helvetica Neue",Arial,sans-serif; }
-@media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]){
-    color-scheme:dark;
-    --paper:#1C1C1C;
-    --surface:#242424;
-    --surface-2:#2E2D2B;
-    --ink:#EDE6D8;
-    --ink-2:#BCB3A4;
-    --ink-3:#8A8173;
-    --rule:#353330;
-    --rule-2:#46433F;
-    --dot:#E2574C;
-    --dot-soft:#3B1F1C;
-    --ok:#7CC39C;
-    --ok-soft:#1D2E25;
-    --warn:#D9AE5B;
-    --warn-soft:#332916;
-    --shadow:0 1px 2px rgba(0,0,0,.4), 0 8px 24px -12px rgba(0,0,0,.7);
-  }
-}
-:root[data-theme="dark"]{
-  color-scheme:dark;
-  --paper:#1C1C1C; --surface:#242424; --surface-2:#2E2D2B;
-  --ink:#EDE6D8; --ink-2:#BCB3A4; --ink-3:#8A8173;
-  --rule:#353330; --rule-2:#46433F;
-  --dot:#E2574C; --dot-soft:#3B1F1C;
-  --ok:#7CC39C; --ok-soft:#1D2E25; --warn:#D9AE5B; --warn-soft:#332916;
-  --shadow:0 1px 2px rgba(0,0,0,.4), 0 8px 24px -12px rgba(0,0,0,.7);
-}
+:root[lang="en"]{ --ff-d:"Playfair Display",Georgia,serif; }
 
 *{box-sizing:border-box}
 body{
@@ -89,8 +61,9 @@ a{color:inherit}
   backdrop-filter:saturate(1.3) blur(10px);
   border-block-end:1px solid var(--rule);
 }
-.top-in{display:flex;align-items:center;gap:14px;min-height:60px}
+.top-in{display:flex;align-items:center;gap:14px;min-height:80px}
 .brand{display:flex;align-items:center;gap:9px;flex:none}
+.brand-lock{height:60px;width:auto;display:block;color:var(--ink)}
 .mark{width:auto;height:30px;flex:none;color:var(--ink)}
 .brand-t{font-family:var(--ff-d);font-weight:700;font-size:19px;letter-spacing:0}
 .top-sp{flex:1}
@@ -158,7 +131,7 @@ a{color:inherit}
 .plan.hot{border-color:var(--dot);box-shadow:var(--shadow)}
 .plan-tag{
   position:absolute;inset-block-start:-10px;inset-inline-start:20px;
-  background:var(--dot);color:#fff;font-size:11.5px;font-weight:600;
+  background:var(--dot);color:#EDE6D8;font-size:11.5px;font-weight:600;
   padding:3px 10px;border-radius:100px;
 }
 .plan-n{font-family:var(--ff-d);font-size:19px;font-weight:600}
@@ -309,7 +282,7 @@ textarea.inp{min-height:96px;resize:vertical;line-height:1.6}
 .opt.multi .opt-box{border-radius:4px}
 .opt:not(.multi) .opt-box{border-radius:50%}
 .opt.on .opt-box{border-color:var(--dot);background:var(--dot)}
-.opt.on .opt-box::after{content:"";width:7px;height:7px;background:#fff;border-radius:2px}
+.opt.on .opt-box::after{content:"";width:7px;height:7px;background:#EDE6D8;border-radius:2px}
 .opt:not(.multi).on .opt-box::after{border-radius:50%}
 .chiprow{display:flex;flex-wrap:wrap;gap:7px;margin-block-start:10px}
 .ex{
@@ -352,7 +325,7 @@ textarea.inp{min-height:96px;resize:vertical;line-height:1.6}
 .mc-h b{font-weight:600}
 .mc .opt-box{border-radius:4px}
 .mc.on .opt-box{border-color:var(--dot);background:var(--dot)}
-.mc.on .opt-box::after{content:"";width:7px;height:7px;background:#fff;border-radius:2px}
+.mc.on .opt-box::after{content:"";width:7px;height:7px;background:#EDE6D8;border-radius:2px}
 .mc-d{font-size:13px;color:var(--ink-2);line-height:1.6;padding-inline-start:27px}
 .rec{margin-inline-start:auto;font-size:11px;font-weight:600;color:var(--dot);border:1px solid var(--dot);border-radius:100px;padding:2px 8px;white-space:nowrap}
 @media (min-width:760px){
@@ -482,12 +455,12 @@ const T={
     heroP:"11 قلم وكالة تشتغل على الهوية والصور والفيديو والموقع والتسويق والعروض والخطابات والأبعاد الثلاثية — بثلاث عشرة خدمة وفريق واحد. تسجّل، تحكي لنا عن مشروعك بكلامك، ونرجع لك بخطة وأسئلة المحترفين. ما تحتاج تعرف المصطلحات.",
     startFree:"ابدأ بتسليم مجاني",
     seePlans:"شوف الباقات",
-    heroNote:"بدون بطاقة · تسليم واحد حقيقي مجاناً خلال ٧ أيام",
+    heroNote:"بدون بطاقة · تسليم واحد حقيقي مجاناً خلال 7 أيام",
     svcH:"ثلاث عشرة خدمة، فريق واحد",
     svcS:"اختر واحدة وابدأ — ولو احترت، راسلنا على واتساب ونرشّح لك",
     howH:"كيف تمشي الأمور",
     planH:"الاشتراك والباقات",
-    planS:"الأسعار شاملة ضريبة القيمة المضافة ١٥٪ · بدون ارتباط، ألغِ في أي وقت",
+    planS:"الأسعار شاملة ضريبة القيمة المضافة 15% · بدون ارتباط، ألغِ في أي وقت",
     login:"دخول",
     signup:"إنشاء حساب",
     logout:"خروج",
@@ -506,7 +479,7 @@ const T={
     copied:"نُسخ",
     riyal:"ر.س",
     perMonth:"/ شهرياً",
-    vatIn:"شامل ضريبة القيمة المضافة ١٥٪",
+    vatIn:"شامل ضريبة القيمة المضافة 15%",
     choose:"اختر هذا الاشتراك",
     current:"اشتراكك الحالي",
     startTrial:"ابدأ التجربة المجانية",
@@ -521,8 +494,8 @@ const T={
     phonePh:"05XXXXXXXX",
     verifyEmail:"تحقّق من بريدك",
     verifyPhone:"تحقّق من جوالك",
-    codeSentE:"أرسلنا رمزاً من ٦ أرقام إلى",
-    codeSentP:"أرسلنا رمزاً من ٦ أرقام برسالة نصية إلى",
+    codeSentE:"أرسلنا رمزاً من 6 أرقام إلى",
+    codeSentP:"أرسلنا رمزاً من 6 أرقام برسالة نصية إلى",
     simLabel:"وضع التجربة — لا تُرسَل رسائل فعلية",
     simNoteE:"في النسخة المربوطة بالخادم يصل هذا الرمز إلى بريدك. هنا يظهر أمامك.",
     simNoteP:"في النسخة المربوطة بالخادم تصل هذه الرسالة على جوالك عبر مزوّد رسائل سعودي. هنا تظهر أمامك.",
@@ -573,7 +546,7 @@ const T={
     agencySays:"من الوكالة",
     deliv:"التسليمات",
     awaiting:"بانتظار ردّك",
-    vatNote:"الأسعار معروضة شاملة ضريبة القيمة المضافة ١٥٪ كما يتطلب نظام هيئة الزكاة والضريبة والجمارك لعرض الأسعار في السوق المحلي.",
+    vatNote:"الأسعار معروضة شاملة ضريبة القيمة المضافة 15% كما يتطلب نظام هيئة الزكاة والضريبة والجمارك لعرض الأسعار في السوق المحلي.",
     adNote:"ميزانية الإعلانات المدفوعة على العميل ومنفصلة عن أتعاب الوكالة.",
     trialCard:"التجربة المجانية",
     demoBadge:"نسخة تجريبية",
@@ -583,7 +556,7 @@ const T={
     theOther:"أو اختر خدمة ثانية",
     secSub:"اشتراك شهري", subS:"لمن يريد وكالة دائمة تشتغل معه كل شهر",
     secPack:"باقات مقطوعة", packS:"لمن يريد شيئاً واحداً، مرة واحدة، بسعر معروف من البداية",
-    secCredit:"رصيد مسبق الدفع", creditS:"اشترِ رصيداً بخصم، واسحب منه متى شئت على أي خدمة · صالح ١٢ شهراً",
+    secCredit:"رصيد مسبق الدفع", creditS:"اشترِ رصيداً بخصم، واسحب منه متى شئت على أي خدمة · صالح 12 شهراً",
     buyPack:"اطلب هذه الباقة", topUp:"اشحن الرصيد", youPay:"تدفع", youGet:"يصلك رصيد", bonusW:"إضافة",
     credit:"رصيدك", creditAdded:"أُضيف الرصيد إلى حسابك", packPrice:"سعر الباقة", remaining:"المتبقي بعد الخصم",
     bigger:"مشروعك أكبر من هذا؟ اطلبه وسنرسل لك عرض سعر خاصاً — الباقة سقف معروف لا حدّ نهائي.",
@@ -599,7 +572,7 @@ const T={
     dir:"ltr",
     tagline:"Independent creative agency",
     heroH:"Order creative work as easily as ordering coffee.",
-    heroP:"11 pen handles brand identity, imagery, film, websites, marketing, proposals and 3D — thirteen services, one team. Sign up, describe your project in your own words, and get back a plan plus the questions a professional would ask. No jargon required.",
+    heroP:"11 Pen handles brand identity, imagery, film, websites, marketing, proposals and 3D — thirteen services, one team. Sign up, describe your project in your own words, and get back a plan plus the questions a professional would ask. No jargon required.",
     startFree:"Start with a free deliverable",
     seePlans:"See plans",
     heroNote:"No card · one real deliverable, free, within 7 days",
@@ -779,7 +752,7 @@ const SERVICES=[
   ar:{n:"صور المنتجات والإعلانات",b:"صور منتج وإعلانات جاهزة للنشر — تصوير، أو توليد بالذكاء الاصطناعي، أو الاثنين."},
   en:{n:"Product & ad imagery",b:"Publish-ready product and ad shots — photographed, AI-generated, or both."},
   q:[
-   {k:"what",ty:"area",ar:{q:"وش المنتج أو الخدمة اللي نصوّرها؟ وكم صنف؟",w:"عدد الأصناف يحدّد حجم العمل، ونوع المنتج يحدّد الإضاءة والخلفية والزوايا.",ph:"مثال: ٦ أنواع عطور، قوارير زجاج شفاف"},
+   {k:"what",ty:"area",ar:{q:"وش المنتج أو الخدمة اللي نصوّرها؟ وكم صنف؟",w:"عدد الأصناف يحدّد حجم العمل، ونوع المنتج يحدّد الإضاءة والخلفية والزوايا.",ph:"مثال: 6 أنواع عطور، قوارير زجاج شفاف"},
     en:{q:"What are we shooting, and how many items?",w:"Item count sets the scale; product type sets lighting, background and angles.",ph:"e.g. 6 perfumes in clear glass bottles"}},
    {k:"use",ty:"many",ar:{q:"الصور وين بتنشرها؟",w:"كل منصة لها مقاس ونسبة وحدّ أدنى للدقة — نجهّزها صح من أول مرة بدل ما نقصّها بعدين."},
     en:{q:"Where will these images run?",w:"Every platform has its ratio and minimum resolution — we build for them instead of cropping later."},
@@ -793,7 +766,7 @@ const SERVICES=[
    {k:"ilink",ty:"link",lk:"social",opt:1,if:a=>a.have&&a.have!=="no",
     ar:{q:"وين نشوف صورك الحالية؟",w:"نراجع صورك كما تظهر في متجرك أو حسابك لنعرف وش نعيد ووش نبني عليه. اختياري، وتقدر ترسل الملفات الأصلية لاحقاً.",ph:"رابط المتجر أو @حسابك",h:"رابط المتجر أو الحساب أو مجلد الصور (قوقل درايف مثلاً)"},
     en:{q:"Where can we see your current photos?",w:"We review your photos as they appear in your store or account to see what to redo and what to build on. Optional; you can send originals later.",ph:"store link or @handle",h:"Your store, an account, or a photo folder link (e.g. Google Drive)"}},
-   {k:"claim",ty:"text",ar:{q:"فيه ادعاء أو رقم لازم يظهر في الإعلان؟",w:"أي رقم أو وعد في الإعلان يحتاج ما يسنده. نتأكد قبل التنفيذ لا بعد النشر.",ph:"مثال: «يدوم ١٢ ساعة» أو «خصم ٣٠٪»"},
+   {k:"claim",ty:"text",ar:{q:"فيه ادعاء أو رقم لازم يظهر في الإعلان؟",w:"أي رقم أو وعد في الإعلان يحتاج ما يسنده. نتأكد قبل التنفيذ لا بعد النشر.",ph:"مثال: «يدوم 12 ساعة» أو «خصم 30%»"},
     en:{q:"Any claim or figure that must appear?",w:"A number or promise in an ad needs something behind it. We check before, not after publishing.",ph:"e.g. “lasts 12 hours” or “30% off”"}}
   ]},
 
@@ -806,14 +779,14 @@ const SERVICES=[
     o:[["ad","إعلان تجاري","Commercial ad"],["brand","فيلم تعريفي عن العلامة","Brand film"],["doc","وثائقي أو تغطية","Documentary / coverage"],["social","محتوى سوشيال قصير","Short social content"],["event","تغطية فعالية","Event coverage"]]},
    {k:"len",ty:"one",ar:{q:"كم مدته تقريباً؟",w:"المدة تحدّد عدد اللقطات وأيام التصوير والميزانية أكثر من أي عامل ثاني."},
     en:{q:"Roughly how long?",w:"Duration drives shot count, shoot days and budget more than anything else."},
-    o:[["15","١٥ ثانية","15 seconds"],["30","٣٠ ثانية","30 seconds"],["60","دقيقة","1 minute"],["long","أطول من دقيقتين","Longer than 2 minutes"]]},
+    o:[["15","15 ثانية","15 seconds"],["30","30 ثانية","30 seconds"],["60","دقيقة","1 minute"],["long","أطول من دقيقتين","Longer than 2 minutes"]]},
    {k:"prod",ty:"one",ar:{q:"تصوير بممثلين وموقع، أم توليد بالذكاء الاصطناعي؟",w:"هذا القرار يغيّر التكلفة بمضاعفات. التوليد يوفّر التصاريح والممثلين، والتصوير يعطي وجوهاً حقيقية لمنتجك."},
     en:{q:"Shot with cast and location, or AI-generated?",w:"This changes cost by multiples. Generation skips permits and cast; a shoot gives you real faces."},
     o:[["shoot","تصوير حقيقي","Real shoot"],["ai","توليد بالذكاء الاصطناعي","AI generated"],["mix","مزيج","A mix"],["dunno","ما أدري — نصحوني","Not sure — advise me"]]},
    {k:"voice",ty:"one",ar:{q:"فيه تعليق صوتي أو حوار؟ وبأي لهجة؟",w:"اللهجة تُكتب في السيناريو لا تُضاف عند التسجيل — الفرق مسموع."},
     en:{q:"Voiceover or dialogue? In which dialect?",w:"Dialect is written into the script, not added at the mic — the difference is audible."},
     o:[["fusha","فصحى","Modern Standard Arabic"],["saudi","سعودية","Saudi dialect"],["khaleeji","خليجية","Gulf dialect"],["en","إنجليزي","English"],["none","بدون صوت — موسيقى فقط","No voice — music only"]]},
-   {k:"when",ty:"text",ar:{q:"متى تحتاجه؟",w:"لو فيه تاريخ ثابت (إطلاق، معرض، موسم) نبني الجدول من الخلف للأمام.",ph:"مثال: قبل معرض في ١٥ من الشهر الجاي"},
+   {k:"when",ty:"text",ar:{q:"متى تحتاجه؟",w:"لو فيه تاريخ ثابت (إطلاق، معرض، موسم) نبني الجدول من الخلف للأمام.",ph:"مثال: قبل معرض في 15 من الشهر الجاي"},
     en:{q:"When do you need it?",w:"With a fixed date (a launch, an expo, a season) we build the schedule backwards from it.",ph:"e.g. before an expo on the 15th next month"}}
   ]},
 
@@ -829,7 +802,7 @@ const SERVICES=[
     en:{q:"Share a link to the script",w:"We read it before the first meeting and come back with a first shot breakdown. Optional.",ph:"drive.google.com/…",h:"A view-only link"}},
    {k:"shots",ty:"one",ar:{q:"كم لقطة تقريباً؟",w:"عدد اللقطات هو وحدة التسعير في البورد، وهو أيضاً مؤشر على إيقاع الفيلم."},
     en:{q:"Roughly how many shots?",w:"Shot count is the pricing unit here, and also a signal of the film's pace."},
-    o:[["s","أقل من ١٠","Under 10"],["m","١٠ إلى ٢٥","10 to 25"],["l","٢٥ إلى ٥٠","25 to 50"],["xl","أكثر من ٥٠","More than 50"]]},
+    o:[["s","أقل من 10","Under 10"],["m","10 إلى 25","10 to 25"],["l","25 إلى 50","25 to 50"],["xl","أكثر من 50","More than 50"]]},
    {k:"style",ty:"one",ar:{q:"أسلوب الرسم؟",w:"الخطوط السريعة تكفي لتوافق داخلي، والصور الواقعية تلزم إذا بتعرضه على عميل أو راعٍ."},
     en:{q:"Drawing style?",w:"Quick lines suffice for internal alignment; photoreal frames are needed to present to a client or sponsor."},
     o:[["line","خطوط سريعة بالأبيض والأسود","Quick black-and-white lines"],["color","ملوّن ومفصّل","Coloured and detailed"],["photo","إطارات شبه واقعية","Near-photoreal frames"]]},
@@ -845,7 +818,7 @@ const SERVICES=[
    {k:"kind",ty:"one",ar:{q:"وش نوع النص؟",w:"لكل نوع بناء مختلف: الإعلان له قفلة، والوثائقي له خط سردي، والسوشيال له خطّاف."},
     en:{q:"What kind of writing?",w:"Each has its own build: an ad needs a closer, a documentary a thread, social a hook."},
     o:[["ad","إعلان","Ad"],["doc","وثائقي","Documentary"],["short","فيلم قصير","Short film"],["social","محتوى سوشيال","Social content"],["vo","تعليق صوتي","Voiceover"]]},
-   {k:"len",ty:"text",ar:{q:"المدة أو عدد الكلمات؟",w:"الكلمة العربية المنطوقة تأخذ نحو ٢.٥ كلمة في الثانية — نكتب على المدة لا على الورق.",ph:"مثال: ٤٥ ثانية"},
+   {k:"len",ty:"text",ar:{q:"المدة أو عدد الكلمات؟",w:"الكلمة العربية المنطوقة تأخذ نحو 2.5 كلمة في الثانية — نكتب على المدة لا على الورق.",ph:"مثال: 45 ثانية"},
     en:{q:"Duration or word count?",w:"Spoken Arabic runs about 2.5 words a second — we write to the clock, not to the page.",ph:"e.g. 45 seconds"}},
    {k:"tone",ty:"one",ar:{q:"اللهجة؟",w:"اللهجة تغيّر تركيب الجملة نفسه، ما تتغيّر عند التسجيل."},
     en:{q:"Which dialect?",w:"Dialect changes sentence structure itself; it isn't swapped at the mic."},
@@ -861,12 +834,12 @@ const SERVICES=[
    {k:"kind",ty:"one",ar:{q:"وش تبي نحرّك؟",w:"تحريك شعار يقاس بالثواني، والإنفوجرافيك يقاس بعدد المشاهد، والشخصية مشروع قائم بذاته."},
     en:{q:"What are we animating?",w:"Logo motion is measured in seconds, infographics in scenes, a character is its own project."},
     o:[["logo","تحريك شعار","Logo animation"],["info","إنفوجرافيك يشرح","Explainer infographic"],["char","شخصية متحركة","Animated character"],["ui","واجهة تطبيق أو موقع","App or site interface"],["title","تترات ومقدمات","Titles and intros"]]},
-   {k:"d",ty:"one",ar:{q:"٢D أم ٣D؟",w:"الفرق في التكلفة يقارب الضعف، والفرق في الوقت أكبر."},
+   {k:"d",ty:"one",ar:{q:"2D أم 3D؟",w:"الفرق في التكلفة يقارب الضعف، والفرق في الوقت أكبر."},
     en:{q:"2D or 3D?",w:"Roughly double the cost, and a larger gap in time."},
-    o:[["2d","٢D","2D"],["3d","٣D","3D"],["dunno","ما أدري — نصحوني","Not sure — advise me"]]},
+    o:[["2d","2D","2D"],["3d","3D","3D"],["dunno","ما أدري — نصحوني","Not sure — advise me"]]},
    {k:"len",ty:"one",ar:{q:"كم المدة؟",w:"الموشن يُسعّر بالثانية في أغلب السوق السعودي، فالمدة هي السعر."},
     en:{q:"How long?",w:"Motion is priced per second across most of the Saudi market, so duration is the price."},
-    o:[["5","٥ ثوانٍ أو أقل","5 seconds or less"],["15","١٥ ثانية","15 seconds"],["30","٣٠ ثانية","30 seconds"],["60","دقيقة أو أكثر","1 minute or more"]]},
+    o:[["5","5 ثوانٍ أو أقل","5 seconds or less"],["15","15 ثانية","15 seconds"],["30","30 ثانية","30 seconds"],["60","دقيقة أو أكثر","1 minute or more"]]},
    {k:"assets",ty:"one",ar:{q:"عندك ملفات الهوية (شعار فيكتور، ألوان، خطوط)؟",w:"بدون ملف فيكتور للشعار نعيد رسمه، وهذه خطوة إضافية بوقت وتكلفة."},
     en:{q:"Do you have brand files (vector logo, colours, fonts)?",w:"Without a vector logo we redraw it — an extra step in time and cost."},
     o:[["yes","نعم، كاملة","Yes, complete"],["part","بعضها","Some of them"],["no","لا شيء","Nothing"]]},
@@ -890,7 +863,7 @@ const SERVICES=[
     o:[["site","موقع تعريفي","Brochure site"],["store","متجر إلكتروني","Online store"],["app","تطبيق جوال","Mobile app"],["sys","نظام داخلي للشركة","Internal system"],["land","صفحة هبوط لحملة","Campaign landing page"]]},
    {k:"size",ty:"one",ar:{q:"كم صفحة أو شاشة تقريباً؟",w:"العدد يحدّد بنية الموقع والقائمة والبحث، وهي قرارات تُتخذ قبل أول سطر برمجة."},
     en:{q:"Roughly how many pages or screens?",w:"The count sets architecture, navigation and search — decided before the first line of code."},
-    o:[["1","صفحة واحدة","One page"],["s","٢ إلى ٥","2 to 5"],["m","٦ إلى ١٥","6 to 15"],["l","أكثر من ١٥","More than 15"]]},
+    o:[["1","صفحة واحدة","One page"],["s","2 إلى 5","2 to 5"],["m","6 إلى 15","6 to 15"],["l","أكثر من 15","More than 15"]]},
    {k:"pay",ty:"one",ar:{q:"تحتاج دفع إلكتروني؟",w:"ربط مدى وApple Pay يحتاج سجلاً تجارياً أو وثيقة عمل حر وحساباً بنكياً سعودياً — نجهّز الملف معك من البداية."},
     en:{q:"Do you need online payments?",w:"mada and Apple Pay need a CR or freelance licence plus a Saudi bank account — we prepare that file with you upfront."},
     o:[["yes","نعم، دفع كامل","Yes, full checkout"],["sub","نعم، واشتراكات متكررة","Yes, plus recurring subscriptions"],["no","لا","No"]]},
@@ -937,7 +910,7 @@ const SERVICES=[
     o:[["aware","الناس تعرفنا","People know us"],["leads","نجمع عملاء محتملين","Collect leads"],["sales","مبيعات مباشرة","Direct sales"],["launch","إطلاق منتج جديد","Launch a new product"],["hire","توظيف","Hiring"]]},
    {k:"budget",ty:"one",ar:{q:"ميزانية الإعلان الشهرية تقريباً؟",w:"هذه ميزانية المنصات نفسها وتُدفع لها مباشرة، منفصلة عن أتعابنا. نعرفها لنعرف هل الهدف واقعي."},
     en:{q:"Roughly what monthly ad budget?",w:"This is the platforms' own spend, paid to them and separate from our fee. We ask to check the goal is realistic."},
-    o:[["a","أقل من ٣٬٠٠٠ ريال","Under SAR 3,000"],["b","٣٬٠٠٠ – ١٠٬٠٠٠","SAR 3,000 – 10,000"],["c","١٠٬٠٠٠ – ٣٠٬٠٠٠","SAR 10,000 – 30,000"],["d","أكثر من ٣٠٬٠٠٠","Over SAR 30,000"],["e","ما حدّدنا بعد","Not set yet"]]},
+    o:[["a","أقل من 3,000 ريال","Under SAR 3,000"],["b","3,000 – 10,000","SAR 3,000 – 10,000"],["c","10,000 – 30,000","SAR 10,000 – 30,000"],["d","أكثر من 30,000","Over SAR 30,000"],["e","ما حدّدنا بعد","Not set yet"]]},
    {k:"ch",ty:"many",ar:{q:"وين جمهورك؟",w:"نختار المنصات من مكان جمهورك لا من شهرتها — وسناب في السعودية يوصل لشرائح لا يوصلها غيره."},
     en:{q:"Where is your audience?",w:"We pick platforms by where your audience is, not by their fame — Snap in Saudi reaches segments others don't."},
     o:[["ig","إنستقرام","Instagram"],["tiktok","تيك توك","TikTok"],["snap","سناب شات","Snapchat"],["x","إكس","X"],["google","بحث قوقل","Google Search"],["li","لينكدإن","LinkedIn"],["yt","يوتيوب","YouTube"]]},
@@ -949,10 +922,10 @@ const SERVICES=[
     en:{q:"Where can we see your current presence?",w:"We review your accounts, store and visible ads before the first meeting. No passwords — ad-account access comes later as a partner permission.",ph:"your store or @handle",h:"Links to your accounts or store, separated by spaces"}},
    {k:"activate",ty:"one",ar:{q:"من يشغّل الحملة بعد اعتمادك، ومن يدخل حسابك؟",w:"نبني الحملة متوقّفة وتعتمد ورقة إطلاق بصفحة واحدة أولاً. التشغيل نفسه ضغطة بشرية: منك، أو منّا بصلاحية شريك على حسابك تمنحها من لوحة الأعمال وتسحبها متى شئت. لا نطلب كلمة مرور أبداً."},
     en:{q:"After your approval, who switches the campaign on, and who gets into your account?",w:"We build the campaign paused and you approve a one-page launch sheet first. Switching it on is a human press: yours, or ours as a partner on your account — access you grant from your business manager and can revoke any time. We never ask for a password."},
-    o:[["me","أنا أشغّلها بنفسي، وأمنحكم صلاحية شريك للمتابعة","I switch it on myself and grant you partner access to follow up"],["agency","11 قلم تشغّلها بصلاحية شريك على حسابي","11 pen switches it on as a partner on my account"],["help","ما عندي حساب إعلاني — ننشئه باسمي معكم","No ad account yet — we create one in my name together"]]},
-   {k:"base",ty:"one",ar:{q:"كم طلب أو حجز أو عميل تجيب شهرياً الحين؟",w:"هذا خط الأساس. بلا رقم اليوم ما نقدر نقول لك «تحسّن» بعد ٩٠ يوماً."},
+    o:[["me","أنا أشغّلها بنفسي، وأمنحكم صلاحية شريك للمتابعة","I switch it on myself and grant you partner access to follow up"],["agency","11 قلم تشغّلها بصلاحية شريك على حسابي","11 Pen switches it on as a partner on my account"],["help","ما عندي حساب إعلاني — ننشئه باسمي معكم","No ad account yet — we create one in my name together"]]},
+   {k:"base",ty:"one",ar:{q:"كم طلب أو حجز أو عميل تجيب شهرياً الحين؟",w:"هذا خط الأساس. بلا رقم اليوم ما نقدر نقول لك «تحسّن» بعد 90 يوماً."},
     en:{q:"Roughly how many orders, bookings or leads a month today?",w:"This is the baseline. Without today's number nobody can honestly say 'improved' in 90 days."},
-    o:[["0","ما نعرف بالضبط","We don't really know"],["a","أقل من ٥٠","Under 50"],["b","٥٠ – ٣٠٠","50 – 300"],["c","٣٠٠ – ١٬٠٠٠","300 – 1,000"],["d","أكثر من ١٬٠٠٠","Over 1,000"]]},
+    o:[["0","ما نعرف بالضبط","We don't really know"],["a","أقل من 50","Under 50"],["b","50 – 300","50 – 300"],["c","300 – 1,000","300 – 1,000"],["d","أكثر من 1,000","Over 1,000"]]},
    {k:"legal",ty:"one",ar:{q:"عندك سجل تجاري أو وثيقة عمل حر؟",w:"يحدّد باسم من يُفتح الحساب الإعلاني، وكيف تُكتب الأسعار في الإعلان (شاملة الضريبة إن كنت مسجّلاً)."},
     en:{q:"Do you have a commercial registration or a freelance document?",w:"It decides whose name the ad account is under, and how prices are written in ads (VAT-inclusive if registered)."},
     o:[["cr","سجل تجاري","Commercial registration"],["fl","وثيقة عمل حر","Freelance document"],["none","لا شيء بعد","Nothing yet"]]},
@@ -977,7 +950,7 @@ const SERVICES=[
     ar:{q:"الصق رابط حسابك",w:"من الرابط نراجع بأنفسنا كل شيء ظاهر للناس: الصورة، الغلاف، العنوان، النبذة، الخبرات، المميّز، ونشاطك. لا نطلب كلمة مرورك ولا نسجّل الدخول لحسابك."},
     en:{q:"Paste your LinkedIn link",w:"From the link we review everything people can see ourselves: photo, banner, headline, about, experience, featured, and activity. We never ask for your password or log into your account."}},
    {k:"audit",ty:"audit",opt:1,if:a=>a.state&&a.state!=="new",
-    ar:{q:"فحص فوري لعنوانك ونبذتك",w:"انسخ العنوان والنبذة من حسابك والصقهما هنا لترى ملاحظات أولية الآن. هذا فحص للنص فقط؛ التدقيق الكامل (١٠٠ نقطة) نسلّمه لك خلال يوم عمل."},
+    ar:{q:"فحص فوري لعنوانك ونبذتك",w:"انسخ العنوان والنبذة من حسابك والصقهما هنا لترى ملاحظات أولية الآن. هذا فحص للنص فقط؛ التدقيق الكامل (100 نقطة) نسلّمه لك خلال يوم عمل."},
     en:{q:"Instant check of your headline and about",w:"Copy your headline and About from LinkedIn and paste them here to see first notes right now. This checks the text only; the full 100-point audit reaches you within one working day."}},
    {k:"goal",ty:"one",ar:{q:"وش تبي من لينكدإن في النهاية؟",w:"نقيس النجاح برقم واحد مرتبط بهدفك، مو بعدد المتابعين. وعلى هدفك نرشّح لك الخدمات في الخطوة الجاية."},
     en:{q:"What do you ultimately want from LinkedIn?",w:"We measure success by one number tied to your goal, not by follower count. Your goal also drives what we recommend next."},
@@ -987,7 +960,7 @@ const SERVICES=[
     en:{q:"What should we make for you?",w:"Pick everything that fits. We've marked what we recommend for your goal and where your account stands; the call is yours. We confirm the final price with you before any invoice."},
     o:[
      {v:"audit",if:a=>a.state!=="new",rec:a=>true,
-      ar:["تدقيق الحساب وإعادة كتابته","مراجعة من ١٠٠ نقطة، ونصوص جديدة للعنوان والنبذة والخبرات جاهزة للّصق بالعربي والإنجليزي."],
+      ar:["تدقيق الحساب وإعادة كتابته","مراجعة من 100 نقطة، ونصوص جديدة للعنوان والنبذة والخبرات جاهزة للّصق بالعربي والإنجليزي."],
       en:["Audit and rewrite","A 100-point review plus new headline, About and experience copy, ready to paste in Arabic and English."]},
      {v:"build",if:a=>a.state==="new",rec:a=>true,
       ar:["إنشاء الحساب من الصفر","نجهّز كل الأقسام ونمشي معك خطوة بخطوة وأنت تنشئه بنفسك من جوالك أو جهازك."],
@@ -996,7 +969,7 @@ const SERVICES=[
       ar:["صورة البروفايل والغلاف","غلاف مصمّم بهوية علامتك، وتوجيه لصورة شخصية أو شعار يظهر واضحاً حتى بالحجم الصغير."],
       en:["Profile photo and banner","A banner designed in your brand, and direction for a photo or logo that stays clear even at small sizes."]},
      {v:"posts",rec:a=>a.goal==="rep"||a.goal==="meet"||a.goal==="inv",
-      ar:["منشورات أسبوعية بصوتك","٢–٣ منشورات في الأسبوع تراها كما ستظهر وتعتمدها قبل النشر."],
+      ar:["منشورات أسبوعية بصوتك","2–3 منشورات في الأسبوع تراها كما ستظهر وتعتمدها قبل النشر."],
       en:["Weekly posts in your voice","2–3 posts a week, previewed as they'll appear, approved by you before publishing."]},
      {v:"carousel",rec:a=>a.goal==="rep"||a.goal==="inv",
       ar:["كاروسيل (شرائح PDF)","فكرة أو دراسة حالة على شرائح — من أكثر الصيغ حفظاً ومشاركة على لينكدإن."],
@@ -1059,7 +1032,7 @@ const SERVICES=[
   ]},
 
 { id:"cgi", ic:"cgi", lib:"blender-director",
-  ar:{n:"الأبعاد الثلاثية",b:"منتجك وشعارك مجسّمين في بلندر: صور، دوران ٣٦٠°، كشف شعار، واقع معزّز لمتجرك، وحروف عربية متصلة."},
+  ar:{n:"الأبعاد الثلاثية",b:"منتجك وشعارك مجسّمين في بلندر: صور، دوران 360°، كشف شعار، واقع معزّز لمتجرك، وحروف عربية متصلة."},
   en:{n:"3D visuals",b:"Your product and logo modelled in Blender: stills, 360° spins, logo reveals, AR for your store, and Arabic that joins."},
   q:[
    {k:"item",ty:"one",ar:{q:"وش القطعة اللي نجسّمها؟",w:"المنتج يُضاء كاستوديو تصوير، والشعار يُعامَل كخامة معدن أو زجاج، والمساحة تُبنى بمقاساتها — ثلاث طرق مختلفة."},
@@ -1067,7 +1040,7 @@ const SERVICES=[
     o:[["product","منتج","A product"],["logo","شعار أو كلمة","A logo or word"],["space","مساحة أو جناح معرض","A room or expo booth"],["char","شخصية/تميمة","A character / mascot"]]},
    {k:"files",ty:"one",ar:{q:"وش عندك من ملفات؟",w:"ملف 3D جاهز يوفّر نصف الوقت. بدونه نبنيه من صورك، والشعار يحتاج ملف SVG ليطلع حاداً."},
     en:{q:"Which files do you have?",w:"A ready 3D file halves the time. Without one we build from your photos; a logo needs an SVG to come out sharp."},
-    o:[["3d","ملف 3D","A 3D file"],["photos","صور من ٦ جهات","Photos from 6 sides"],["svg","شعار SVG","An SVG logo"],["none","ما عندي شيء","Nothing yet"]]},
+    o:[["3d","ملف 3D","A 3D file"],["photos","صور من 6 جهات","Photos from 6 sides"],["svg","شعار SVG","An SVG logo"],["none","ما عندي شيء","Nothing yet"]]},
    {k:"clink",ty:"link",lk:"url",opt:1,if:a=>a.files&&a.files!=="none",
     ar:{q:"شاركنا رابط الملفات",w:"نفحص الملف أو الصور قبل البدء لنعرف هل تكفي لمجسّم دقيق. اختياري.",ph:"drive.google.com/…",h:"رابط مجلد بصلاحية قراءة فقط"},
     en:{q:"Share a link to the files",w:"We check the file or photos before starting to see if they're enough for an accurate model. Optional.",ph:"drive.google.com/…",h:"A view-only folder link"}},
@@ -1076,7 +1049,7 @@ const SERVICES=[
     o:[["clean","نظيف","Clean"],["white","أبيض للمتجر","Store white"],["dark","داكن درامي","Dark dramatic"],["luxury","فاخر دافئ","Warm luxury"],["tech","تقني","Tech"],["warm","دافئ طبيعي","Natural warm"],["pastel","ناعم بلون علامتك","Soft in your colour"]]},
    {k:"motion",ty:"one",ar:{q:"تتحرك ولا ثابتة؟",w:"الصورة الثابتة تُرندر في دقائق، والفيديو إطاراً إطاراً — فالحركة تغيّر المدة والسعر."},
     en:{q:"Moving or still?",w:"A still renders in minutes; video renders frame by frame, so motion changes time and price."},
-    o:[["still","صور ثابتة","Stills"],["spin","دوران ٣٦٠°","360° spin"],["reveal","كشف شعار","Logo reveal"],["float","يطفو","Floating loop"],["explode","تفكيك","Exploded view"],["ad","إعلان قصير ١٠–١٥ث","Short ad 10–15s"]]},
+    o:[["still","صور ثابتة","Stills"],["spin","دوران 360°","360° spin"],["reveal","كشف شعار","Logo reveal"],["float","يطفو","Floating loop"],["explode","تفكيك","Exploded view"],["ad","إعلان قصير 10–15ث","Short ad 10–15s"]]},
    {k:"where",ty:"many",ar:{q:"وين بتنشرها؟",w:"سناب يحتاج عمودياً بمنطقة أمان، وسلة تحتاج ملف GLB — نجهّز كل مقاس من نفس المشهد."},
     en:{q:"Where will it run?",w:"Snap needs vertical with a safe zone, Salla needs a GLB — we export every size from the same scene."},
     o:[["snap","سناب شات","Snapchat"],["reels","ريلز وتيك توك","Reels / TikTok"],["store","متجر سلة أو زد","Salla or Zid store"],["web","الموقع","Website"],["screen","شاشة أو معرض","Screen / expo"]]},
@@ -1090,7 +1063,7 @@ const SERVICES=[
   q:[
    {k:"raw",ty:"one",ar:{q:"كم ساعة مادة خام عندك تقريباً؟",w:"ساعات المادة الخام هي وحدة القياس الحقيقية للمونتاج، أكثر من مدة الفيديو النهائي."},
     en:{q:"Roughly how many hours of raw footage?",w:"Raw hours are the real unit for editing — more than the final runtime."},
-    o:[["a","أقل من ساعة","Under 1 hour"],["b","١ إلى ٥ ساعات","1 to 5 hours"],["c","٥ إلى ٢٠ ساعة","5 to 20 hours"],["d","أكثر من ٢٠","More than 20"]]},
+    o:[["a","أقل من ساعة","Under 1 hour"],["b","1 إلى 5 ساعات","1 to 5 hours"],["c","5 إلى 20 ساعة","5 to 20 hours"],["d","أكثر من 20","More than 20"]]},
    {k:"rlink",ty:"link",lk:"url",opt:1,
     ar:{q:"وين المادة الخام؟",w:"رابط مجلد المادة (قوقل درايف، ون درايف، WeTransfer). نراجع الجودة والترتيب قبل ما نبدأ. اختياري الآن.",ph:"drive.google.com/…",h:"رابط مجلد بصلاحية قراءة فقط"},
     en:{q:"Where is the footage?",w:"A folder link (Google Drive, OneDrive, WeTransfer). We check quality and organisation before we start. Optional for now.",ph:"drive.google.com/…",h:"A view-only folder link"}},
@@ -1099,7 +1072,7 @@ const SERVICES=[
     o:[["cut","مونتاج","Editing"],["color","تصحيح ألوان","Colour grading"],["sfx","مؤثرات صوتية","Sound design"],["music","موسيقى","Music"],["sub","ترجمة ونصوص","Subtitles"],["vfx","مؤثرات بصرية","Visual effects"]]},
    {k:"out",ty:"many",ar:{q:"تبي التسليم بأي مقاسات؟",w:"المقاس الواحد لا يصلح لكل مكان — نصدّر النسخ من نفس المشروع بدل إعادة العمل."},
     en:{q:"Which delivery formats?",w:"One size doesn't fit everywhere — we export all versions from one project instead of redoing work."},
-    o:[["h","أفقي ١٦:٩","Horizontal 16:9"],["v","عمودي ٩:١٦","Vertical 9:16"],["sq","مربّع ١:١","Square 1:1"],["4k","بدقة 4K","4K"]]},
+    o:[["h","أفقي 16:9","Horizontal 16:9"],["v","عمودي 9:16","Vertical 9:16"],["sq","مربّع 1:1","Square 1:1"],["4k","بدقة 4K","4K"]]},
    {k:"dead",ty:"text",ar:{q:"متى التسليم؟",w:"ما بعد الإنتاج آخر مرحلة، فهو أول من يُضغط عند التأخير. نعرف التاريخ من الآن.",ph:"مثال: خلال أسبوعين"},
     en:{q:"When is delivery?",w:"Post is the last stage, so it absorbs every upstream delay. We fix the date now.",ph:"e.g. within two weeks"}}
   ]}
@@ -1122,37 +1095,37 @@ const PROFILE_Q=[
 /* ===================== 4. PLANS ===================== */
 const PLANS=[
  {id:"pen",price:1999,hot:false,
-  ar:{n:"قلم",f:["طلب واحد نشط في كل وقت","٤ تسليمات في الشهر","من ٣ خدمات تختارها","جولتا تعديل لكل تسليم","رد خلال ٤٨ ساعة عمل","أول تسليم خلال ٥ أيام عمل"]},
+  ar:{n:"قلم",f:["طلب واحد نشط في كل وقت","4 تسليمات في الشهر","من 3 خدمات تختارها","جولتا تعديل لكل تسليم","رد خلال 48 ساعة عمل","أول تسليم خلال 5 أيام عمل"]},
   en:{n:"One Pen",f:["One active request at a time","4 deliverables a month","From 3 services you pick","2 revision rounds per deliverable","Reply within 48 business hours","First delivery within 5 business days"]}},
  {id:"three",price:4499,hot:true,
-  ar:{n:"ثلاثة أقلام",f:["٣ طلبات نشطة في وقت واحد","١٢ تسليماً في الشهر","كل الخدمات الثلاث عشرة","٣ جولات تعديل","رد خلال ٢٤ ساعة عمل","أول تسليم خلال ٣ أيام عمل","اجتماع شهري لمراجعة الخطة","ملفات المصدر مرفقة"]},
+  ar:{n:"ثلاثة أقلام",f:["3 طلبات نشطة في وقت واحد","12 تسليماً في الشهر","كل الخدمات الثلاث عشرة","3 جولات تعديل","رد خلال 24 ساعة عمل","أول تسليم خلال 3 أيام عمل","اجتماع شهري لمراجعة الخطة","ملفات المصدر مرفقة"]},
   en:{n:"Three Pens",f:["3 active requests at once","12 deliverables a month","All thirteen services","3 revision rounds","Reply within 24 business hours","First delivery within 3 business days","Monthly plan review call","Source files included"]}},
  {id:"eleven",price:9999,hot:false,
-  ar:{n:"أحد عشر قلماً",f:["طلبات غير محدودة في الطابور","تسليمات غير محدودة ضمن طاقة الفريق","كل الخدمات + إدارة الحملات","تعديلات غير محدودة","رد خلال ٤ ساعات عمل","قناة واتساب مباشرة","اجتماع أسبوعي","حقوق استخدام كاملة وملفات المصدر","أولوية في الطابور"]},
+  ar:{n:"أحد عشر قلماً",f:["طلبات غير محدودة في الطابور","تسليمات غير محدودة ضمن طاقة الفريق","كل الخدمات + إدارة الحملات","تعديلات غير محدودة","رد خلال 4 ساعات عمل","قناة واتساب مباشرة","اجتماع أسبوعي","حقوق استخدام كاملة وملفات المصدر","أولوية في الطابور"]},
   en:{n:"Eleven Pens",f:["Unlimited requests in the queue","Unlimited deliverables within team capacity","All services plus campaign management","Unlimited revisions","Reply within 4 business hours","Direct WhatsApp channel","Weekly call","Full usage rights and source files","Queue priority"]}}
 ];
 const TRIAL={
-  ar:{n:"التجربة المجانية",f:["تسليم واحد حقيقي، مجاناً","خلال ٧ أيام","بدون بطاقة ولا التزام","تختار الخدمة بنفسك","جولة تعديل واحدة","الملف لك سواء أكملت معنا أو لا"]},
+  ar:{n:"التجربة المجانية",f:["تسليم واحد حقيقي، مجاناً","خلال 7 أيام","بدون بطاقة ولا التزام","تختار الخدمة بنفسك","جولة تعديل واحدة","الملف لك سواء أكملت معنا أو لا"]},
   en:{n:"Free trial",f:["One real deliverable, free","Within 7 days","No card, no commitment","You pick the service","One revision round","The file is yours either way"]}
 };
 /* باقات مقطوعة — واحدة لكل خدمة، لمن لا يريد اشتراكاً شهرياً. الأسعار شاملة الضريبة. */
 const PACKS={
  brand :{p:6900, ar:"شعار + ألوان + خطوط + دليل مختصر · جولتا تعديل", en:"Logo + colours + type + short guide · 2 revisions"},
- image :{p:2900, ar:"١٠ صور جاهزة للنشر بمقاسات منصاتك",            en:"10 publish-ready images in your platform sizes"},
- film  :{p:14900,ar:"إعلان ٣٠ ثانية — معالجة وتنفيذ ونسخة نهائية",   en:"A 30-second ad — treatment, production, final cut"},
- board :{p:2900, ar:"حتى ٢٥ لقطة بترقيم جاهز للتصوير",              en:"Up to 25 shoot-ready numbered frames"},
- script:{p:1900, ar:"نص حتى ٦٠ ثانية بنسختين مختلفتي الإيقاع",       en:"Copy up to 60 seconds, two versions, two rhythms"},
- motion:{p:4900, ar:"موشن ٢D مدة ٣٠ ثانية بصوت",                    en:"30-second 2D motion with sound"},
- web   :{p:11900,ar:"موقع تعريفي حتى ٥ صفحات، عربي وإنجليزي",        en:"Brochure site up to 5 pages, Arabic and English"},
- seo   :{p:3900, ar:"فحص شامل + خطة ٩٠ يوماً قابلة للتنفيذ",         en:"Full audit + an executable 90-day plan"},
- li    :{p:1900, ar:"إعداد لينكدإن: ملف صوتك + تدقيق البروفايل ١٠٠ نقطة بنصوص عربية وإنجليزية + خطة المسار — يُخصم عند الاشتراك", en:"LinkedIn setup: your voice file + a 100-point profile audit with Arabic and English copy + a topic plan — credited if you subscribe"},
- mkt   :{p:5900, ar:"شهر واحد كامل: ملف عميل + استراتيجية + ١٢ قطعة + حملة واحدة تُبنى متوقّفة وتُشغَّل بضغطة منك أو منّا بعد اعتمادك + قياس + تقرير أسبوعي لمدة ٣٠ يوماً من الإطلاق",  en:"One full month: client file + strategy + 12 pieces + one campaign built paused and switched on by you or us after your approval + tracking + weekly reports for 30 days from launch"},
- post  :{p:3400, ar:"مونتاج وتصحيح ألوان لفيديو حتى ٣ دقائق",        en:"Edit and colour grade, up to 3 minutes"},
- pitch :{p:1900, ar:"مقترح أو خطاب أو كلمة حتى ٥ دقائق — مرتّب على هرم مينتو، بفحص ومراجعة ناقدة · جولتا تعديل", en:"A proposal, letter or speech up to 5 minutes — built on the Minto pyramid, checked and critically reviewed · 2 revisions"},
- cgi   :{p:2190, ar:"منتجك بثلاث زوايا + دوران ٣٦٠° + نسخة عمودية للسناب", en:"Your product in 3 angles + a 360° spin + a vertical Snap cut"}
+ image :{p:2900, ar:"10 صور جاهزة للنشر بمقاسات منصاتك",            en:"10 publish-ready images in your platform sizes"},
+ film  :{p:14900,ar:"إعلان 30 ثانية — معالجة وتنفيذ ونسخة نهائية",   en:"A 30-second ad — treatment, production, final cut"},
+ board :{p:2900, ar:"حتى 25 لقطة بترقيم جاهز للتصوير",              en:"Up to 25 shoot-ready numbered frames"},
+ script:{p:1900, ar:"نص حتى 60 ثانية بنسختين مختلفتي الإيقاع",       en:"Copy up to 60 seconds, two versions, two rhythms"},
+ motion:{p:4900, ar:"موشن 2D مدة 30 ثانية بصوت",                    en:"30-second 2D motion with sound"},
+ web   :{p:11900,ar:"موقع تعريفي حتى 5 صفحات، عربي وإنجليزي",        en:"Brochure site up to 5 pages, Arabic and English"},
+ seo   :{p:3900, ar:"فحص شامل + خطة 90 يوماً قابلة للتنفيذ",         en:"Full audit + an executable 90-day plan"},
+ li    :{p:1900, ar:"إعداد لينكدإن: ملف صوتك + تدقيق البروفايل 100 نقطة بنصوص عربية وإنجليزية + خطة المسار — يُخصم عند الاشتراك", en:"LinkedIn setup: your voice file + a 100-point profile audit with Arabic and English copy + a topic plan — credited if you subscribe"},
+ mkt   :{p:5900, ar:"شهر واحد كامل: ملف عميل + استراتيجية + 12 قطعة + حملة واحدة تُبنى متوقّفة وتُشغَّل بضغطة منك أو منّا بعد اعتمادك + قياس + تقرير أسبوعي لمدة 30 يوماً من الإطلاق",  en:"One full month: client file + strategy + 12 pieces + one campaign built paused and switched on by you or us after your approval + tracking + weekly reports for 30 days from launch"},
+ post  :{p:3400, ar:"مونتاج وتصحيح ألوان لفيديو حتى 3 دقائق",        en:"Edit and colour grade, up to 3 minutes"},
+ pitch :{p:1900, ar:"مقترح أو خطاب أو كلمة حتى 5 دقائق — مرتّب على هرم مينتو، بفحص ومراجعة ناقدة · جولتا تعديل", en:"A proposal, letter or speech up to 5 minutes — built on the Minto pyramid, checked and critically reviewed · 2 revisions"},
+ cgi   :{p:2190, ar:"منتجك بثلاث زوايا + دوران 360° + نسخة عمودية للسناب", en:"Your product in 3 angles + a 360° spin + a vertical Snap cut"}
 };
 const STUDIO3D="https://claude.ai/artifact/BCXg2jR4ypWaxaVnM6Se9m";
-/* رصيد مسبق الدفع — يُخصم منه سعر أي باقة مقطوعة، صالح ١٢ شهراً */
+/* رصيد مسبق الدفع — يُخصم منه سعر أي باقة مقطوعة، صالح 12 شهراً */
 const TOPUPS=[
  {pay:5000, get:5500,  bonus:10},
  {pay:10000,get:11500, bonus:15},
@@ -1164,10 +1137,10 @@ const OWNER="hamid.aroob@gmail.com";
 /* ===================== 5. HELPERS ===================== */
 const $=s=>document.querySelector(s);
 const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const nf=n=>new Intl.NumberFormat(L==="ar"?"ar-SA":"en-US",{maximumFractionDigits:0}).format(n);
+const nf=n=>new Intl.NumberFormat(L==="ar"?"ar-SA-u-nu-latn":"en-US",{maximumFractionDigits:0}).format(n);
 const today=()=>new Date().toISOString().slice(0,10);
 /* Gregorian explicitly — ar-SA otherwise defaults to the Hijri calendar, which reads wrong on an invoice-style desk */
-const dfmt=d=>{try{return new Intl.DateTimeFormat(L==="ar"?"ar-SA-u-ca-gregory":"en-GB",{day:"numeric",month:"short",year:"numeric"}).format(new Date(d));}catch(e){return d;}};
+const dfmt=d=>{try{return new Intl.DateTimeFormat(L==="ar"?"ar-SA-u-ca-gregory-nu-latn":"en-GB",{day:"numeric",month:"short",year:"numeric"}).format(new Date(d));}catch(e){return d;}};
 const code6=()=>String(Math.floor(100000+Math.random()*900000));
 let toastT;
 function toast(m){const e=$("#toast");e.textContent=m;e.classList.add("on");clearTimeout(toastT);toastT=setTimeout(()=>e.classList.remove("on"),2600);}
@@ -1192,11 +1165,13 @@ let S={view:"home",tab:"start",auth:null,flow:null};
 function mark(){
   return `<svg class="mark" viewBox="0 0 56.12 100" aria-hidden="true"><path fill="currentColor" d="M0 100L56.12 100L56.12 94.87L19.98 94.83L19.93 90.7L23.93 89.17L26.16 88.09L27.68 87.21L28.99 86.28L30.2 85.23L31.16 84.24L32.14 83.02L32.96 81.7L33.42 80.76L34.14 78.73L34.62 76.41L34.74 74.12L34.81 63.94L34.77 24.76L21.64 24.72L21.64 17.81L45.42 9.65L45.36 0L31.95 4.46L19.7 8.68L10.84 11.91L0 16.04L0 21.04L14.72 21.04L14.67 82.76L14.01 85.24L13.54 86.38L12.99 87.46L12.12 88.75L10.48 90.52L8.44 92.08L6.03 93.41L3.29 94.48L1.32 95.04L0 95.31Z"/></svg>`;
 }
+function lockup(){ const a=L==="ar"; const w=a?41.4:42.6; const d=a?"M8.4 96.6L7.4 96.3L6.8 95.6L4.1 100L36.7 100L37.1 99.8L37.2 99.5L37.2 90.9L36.9 90.1L36.4 89.3L35.7 88.5L34.9 88L34.1 87.7L33.2 87.6L32.2 87.7L31.3 88L30.2 88.8L29.3 90.1L29 91.4L29.1 92.8L29.6 93.9L30.5 95L31.3 95.5L32 95.7L33 95.9L33.8 95.8L33.8 96.6L25.1 96.6L25.1 81.8L21.7 83.8L21.7 96.6L18.3 96.6L18.2 94.9L17.7 93.6L16.6 92.5L14.8 91.5L14.2 90.3L13.6 91.6L11.9 92.5L11.3 93L10.7 93.7L10.1 95.1L10.1 96.6ZM14.2 96.6L13.7 96.4L13.5 95.9L13.7 95.3L14.2 95.1L14.7 95.3L14.9 95.9L14.7 96.4ZM33.3 92.4L32.8 92.4L32.4 92L32.4 91.4L32.9 91L33.4 91.1L33.8 91.5L33.8 92.1ZM32.7 85.4L31 83.7L29.3 85.4L31 87.1ZM35.2 87.1L36.9 85.4L35.2 83.7L33.5 85.4ZM0 70.3L0 73.7L41.4 73.7L41.4 70L14.7 69.9L14.7 66.9L17.6 65.8L20.4 64.3L22.3 62.8L23.7 61.2L24.6 59.5L25.2 58.1L25.5 56.3L25.6 54.6L25.6 18.3L16 18.2L16 13.1L33.5 7.1L33.4 0L14.5 6.4L0 11.8L0 15.5L10.9 15.5L10.8 61L10.4 62.7L9.8 64L9.3 65L8.2 66.3L6.2 67.9L4.4 68.9L2.4 69.7Z":"M19.9 93L26 93L25.9 91.3L25.3 89.9L24.4 88.9L23.2 88.3L21.7 88.2L20.1 88.4L18.8 89L17.8 90L17.1 91.2L16.7 92.6L16.6 94.5L16.8 96.2L17.3 97.6L18.1 98.7L19.3 99.5L20.8 99.9L22.4 99.9L23.8 99.4L25.1 98.3L25.6 97.4L26 96.6L25.6 96.5L24.7 97.5L23.6 98.1L22.5 98.2L21.5 97.9L20.7 97.1L20.1 96L19.9 94.6ZM23.3 92.6L19.9 92.6L20 91.1L20.3 90.1L20.7 89.2L21.3 88.8L21.7 88.6L22.2 88.7L22.8 89.3L23.1 90.6ZM35.6 88.2L34.3 88.3L33.1 88.6L32.3 89.2L31.6 90.2L31.6 88.2L29.5 88.5L27.1 88.5L27.1 88.9L27.9 89.1L28.3 89.5L28.4 90L28.5 90.8L28.5 98.3L28.4 98.7L28.1 99L27.1 99.2L27.1 99.7L29.9 99.6L32.8 99.7L32.8 99.2L32 99L31.7 98.3L31.7 91.3L31.9 90.4L32.4 89.7L33 89.3L33.8 89.1L34.4 89.2L34.8 89.5L35 90L35.1 90.9L35.1 98.3L34.8 99L34 99.2L34 99.7L36.6 99.6L39.7 99.7L39.7 99.2L38.7 99L38.5 98.7L38.3 98.3L38.3 91.4L38 89.8L37.6 89.1L37.1 88.6L36.4 88.3ZM10.1 84.4L3 84.3L3 84.8L4.2 85L4.5 85.3L4.6 85.9L4.6 97.5L4.5 98.4L4.3 98.9L3.9 99.1L3 99.3L3 99.7L10.4 99.7L10.4 99.2L8.8 99L8.4 98.8L8.2 98.5L8.1 97.5L8.1 93.5L10.2 93.5L11.8 93.2L13.2 92.7L14.3 92L15.1 90.9L15.6 89.5L15.7 88.1L15.3 86.9L14.8 86.1L14 85.4L12.9 84.8L12 84.6ZM9.3 93L8.1 93.1L8.1 86.6L8.1 85.7L8.3 85.1L8.7 84.9L9.4 84.8L10.7 85L11.4 85.6L11.9 86.9L12.1 88.9L11.9 90.7L11.4 91.9L10.6 92.7ZM0 72.4L0 76L42.6 76L42.6 72.1L15.2 72L15.1 68.9L18.4 67.7L21 66.3L22.9 64.8L24.4 63.1L25.4 61.4L25.9 59.8L26.3 58.1L26.4 56.3L26.4 18.8L16.4 18.8L16.4 13.5L34.5 7.3L34.5 0L15 6.6L0 12.2L0 16L11.2 16L11.1 62.9L10.7 64.6L10.1 65.9L9.6 66.9L8.4 68.3L6.4 70L4.6 71L2.5 71.8Z";
+  return `<svg class="brand-lock" viewBox="0 0 ${w} 100" role="img" aria-label="${a?"11 قلم":"11 Pen"}"><path fill="currentColor" fill-rule="evenodd" d="${d}"/></svg>`; }
 function header(){
   const me=store.me();
   return `<header class="top"><div class="wrap top-in">
-    <button class="brand" data-go="${me?"dash":"home"}" aria-label="11 pen">
-      ${mark()}<span class="brand-t">${L==="ar"?"11 قلم":"11 pen"}</span>
+    <button class="brand" data-go="${me?"dash":"home"}" aria-label="11 Pen">
+      ${lockup()}
     </button>
     <span class="top-sp"></span>
     <nav class="top-nav">
@@ -1210,7 +1185,7 @@ function header(){
 }
 function footer(){
   return `<footer class="foot"><div class="wrap foot-in">
-    <span>${L==="ar"?"11 قلم — وكالة إبداعية مستقلة، الرياض":"11 pen — independent creative agency, Riyadh"}</span>
+    <span>${L==="ar"?"11 قلم — وكالة إبداعية مستقلة، الرياض":"11 Pen — independent creative agency, Riyadh"}</span>
     <span class="top-sp"></span>
     <span class="copyline"><span class="mono">${CONTACT.waShow}</span>
       <a class="btn btn-s btn-sm" href="${waLink("")}" target="_blank" rel="noopener">${t("wa")}</a></span>
@@ -1309,7 +1284,7 @@ function plansMarkup(cur){
 
   const tops=`<div class="tops">${TOPUPS.map(x=>`
     <div class="top-c">
-      <span class="bonus">+${nf(x.bonus)}٪</span>
+      <span class="bonus">+${nf(x.bonus)}%</span>
       <span class="give">${t("youPay")} ${nf(x.pay)} ${t("riyal")}</span>
       <div><div class="plan-vat">${t("youGet")}</div>
         <div class="got"><span class="n">${nf(x.get)}</span><span class="plan-per">${t("riyal")}</span></div></div>
@@ -1427,7 +1402,7 @@ function pStart(me){
         ?"اختر خدمة وابدأ — أول تسليم عليك مجاناً.":"Pick a service and start — your first deliverable is on us."}</span></div>`
     : (!me.plan&&!me.trial
       ? `<div class="banner warn"><b>${esc(sv(TRIAL,L).n)}</b><span class="sp">${L==="ar"
-        ?"تسليم واحد حقيقي مجاناً خلال ٧ أيام، بدون بطاقة.":"One real deliverable free within 7 days, no card."}</span>
+        ?"تسليم واحد حقيقي مجاناً خلال 7 أيام، بدون بطاقة.":"One real deliverable free within 7 days, no card."}</span>
         <button class="btn btn-p btn-sm" data-trial="1">${t("startTrial")}</button></div>`
       : "");
   return `${trialBar}
@@ -1596,7 +1571,7 @@ function liCheck(h,b,kind){
     add(10,!(title&&!value&&h.length<60),"العنوان يقول ماذا تقدّم، لا منصبك فقط","Headline says what you offer, not just your title");
     const buzz=/(passionate|guru|ninja|rockstar|visionary|thought leader|enthusiast|شغوف|شغوفة|خبير في كل|مبدع ومتميز|طموح|متحمس)/i.test(h+" "+b.slice(0,300));
     add(8,!buzz,"بلا كلمات مستهلكة (شغوف، guru، visionary…)","No worn-out words (passionate, guru, visionary…)");
-    add(7,/[0-9٠-٩]/.test(h)||/(for |لـ|للشركات|للمؤسسين|للمتاجر|startups|founders|b2b)/i.test(h),
+    add(7,/[0-90-9]/.test(h)||/(for |لـ|للشركات|للمؤسسين|للمتاجر|startups|founders|b2b)/i.test(h),
         "العنوان فيه رقم أو جمهور محدّد","Headline names a number or a specific audience");
   }else sc+=0;
   /* about — 55 */
@@ -1609,7 +1584,7 @@ function liCheck(h,b,kind){
     const first=b.slice(0,200);
     const flat=/^(أنا\s|اسمي|مرحب|السلام عليكم|hello|hi\b|welcome|i am\b|i'm\b|my name|we are\b|نحن شركة)/i.test(first);
     add(10,!flat,"أول سطر في النبذة يشد بدل التعريف بالاسم","Opening line hooks instead of introducing a name");
-    add(8,/[0-9٠-٩]/.test(b),"فيها رقم أو نتيجة تثبت كلامك","Includes a number or result as proof");
+    add(8,/[0-90-9]/.test(b),"فيها رقم أو نتيجة تثبت كلامك","Includes a number or result as proof");
     add(9,/(تواصل|راسل|واتساب|whatsapp|email|e-mail|dm\b|message me|contact|book|احجز|@|https?:|www\.)/i.test(b),
         "تنتهي بدعوة واضحة للتواصل","Ends with a clear way to reach you");
     add(8,(b.match(/\n/g)||[]).length>=2,"مقسّمة لفقرات تسهل قراءتها على الجوال","Broken into paragraphs that read well on mobile");
@@ -1630,7 +1605,7 @@ function auditOut(a){
     <div class="au-bar"><i style="inline-size:${r.score}%"></i></div>
     ${fix.length?`<h4>${L==="ar"?"أهم ما يحتاج إصلاح":"Fix first"}</h4><ul class="au-l">${fix.slice(0,4).map(i=>`<li class="no">${esc(L==="ar"?i.ar:i.en)}</li>`).join("")}</ul>`:""}
     ${ok.length?`<h4>${L==="ar"?"ما هو جيد":"Working well"}</h4><ul class="au-l">${ok.map(i=>`<li class="yes">${esc(L==="ar"?i.ar:i.en)}</li>`).join("")}</ul>`:""}
-    <p class="au-note">${L==="ar"?"الصورة والغلاف والخبرات والمميّز ونشاطك لا تظهر في النص — نراجعها نحن من رابطك في التدقيق الكامل (١٠٠ نقطة) ونسلّمه لك خلال يوم عمل.":"Your photo, banner, experience, featured section and activity aren't in this text — we review them from your link in the full 100-point audit, delivered within one working day."}</p>`;
+    <p class="au-note">${L==="ar"?"الصورة والغلاف والخبرات والمميّز ونشاطك لا تظهر في النص — نراجعها نحن من رابطك في التدقيق الكامل (100 نقطة) ونسلّمه لك خلال يوم عمل.":"Your photo, banner, experience, featured section and activity aren't in this text — we review them from your link in the full 100-point audit, delivered within one working day."}</p>`;
 }
 
 /* ---------- wizard ---------- */
@@ -1717,7 +1692,7 @@ function autoPlan(f){
   const s=svc(f.svc),a=f.a;
   const P={ar:[],en:[]};
   const add=(ar,en)=>{P.ar.push(ar);P.en.push(en);};
-  if(f.svc!=="li")add("نبدأ العمل على طلبك ونرجع لك بمسوّدة أولى خلال ٤٨ ساعة عمل.",
+  if(f.svc!=="li")add("نبدأ العمل على طلبك ونرجع لك بمسوّدة أولى خلال 48 ساعة عمل.",
       "We start on your request and come back with a first draft within 48 working hours.");
   if(f.svc==="brand"){
     add(a.logo==="no"?"نبدأ بثلاثة اتجاهات مختلفة للشعار، تختار واحداً ونطوّره.":"نبني على شعارك الحالي ونصلح ما يضعفه قبل التوسّع.",
@@ -1757,10 +1732,10 @@ function autoPlan(f){
           a.for==="page"?"Within one working day you get the full company-page copy (tagline, overview, specialties, button) in Arabic and English. A page is created from an admin's personal profile; we set it up with you step by step — we never create accounts on anyone's behalf."
                         :"Within one working day you get your full profile copy (headline, About, experience, skills) in Arabic and English; you create the account yourself with us beside you step by step — we never create accounts on anyone's behalf.");
     }else{
-      add((sc!=null?`فحصك الفوري أعطى ${nf(sc)} من ١٠٠ كمؤشر أولي. `:"")+"خلال يوم عمل نراجع حسابك من رابطك ونسلّمك التدقيق الكامل من ١٠٠ نقطة مع نصوص جديدة جاهزة للّصق بالعربي والإنجليزي. إن كانت هذه تجربتك المجانية فهذا التدقيق هو تسليمك.",
+      add((sc!=null?`فحصك الفوري أعطى ${nf(sc)} من 100 كمؤشر أولي. `:"")+"خلال يوم عمل نراجع حسابك من رابطك ونسلّمك التدقيق الكامل من 100 نقطة مع نصوص جديدة جاهزة للّصق بالعربي والإنجليزي. إن كانت هذه تجربتك المجانية فهذا التدقيق هو تسليمك.",
           (sc!=null?`Your instant check gave ${sc}/100 as a first signal. `:"")+"Within one working day we review your account from your link and deliver the full 100-point audit with new ready-to-paste copy in Arabic and English. If this is your free trial, that audit is your deliverable.");
     }
-    add("يصلك على واتساب رابط «مقابلة الصوت» (١٤ سؤالاً، ١٠ دقائق من جوالك)، ومن إجاباتك نكتب بطريقتك لا بطريقتنا.",
+    add("يصلك على واتساب رابط «مقابلة الصوت» (14 سؤالاً، 10 دقائق من جوالك)، ومن إجاباتك نكتب بطريقتك لا بطريقتنا.",
         "You'll get a WhatsApp link to the voice interview (14 questions, 10 minutes on your phone); we write from your answers, in your way, not ours.");
     if(has("visual"))add("نصمّم الغلاف بهوية علامتك بمقاس لينكدإن، ونرسل لك توجيهاً مكتوباً لصورة البروفايل أو الشعار.",
                          "We design the banner in your brand at LinkedIn's size and send written direction for your photo or logo.");
@@ -1809,7 +1784,7 @@ function kickoffQs(f){
         en:["Who at the company holds the LinkedIn page admin role, and who approves posts?","Which numbers and stories are you happy to publish under the company name?"]}
       :{ar:["عندك سياسة من جهة عملك تخص النشر على وسائل التواصل؟","وش الأرقام والقصص اللي تقبل ننشرها باسمك؟"],en:["Does your employer have a social media policy that covers your posts?","Which numbers and stories are you happy to publish under your name?"]},
     post:{ar:["المادة الخام مرتّبة ومسمّاة أم خام من الكاميرا؟"],en:["Is the footage organised and named, or straight off the card?"]},
-    cgi:{ar:["تقدر ترسل لنا المنتج نفسه أو صوراً من ٦ جهات بمقاساته الحقيقية؟"],en:["Can you send the product itself, or photos from 6 sides with its real dimensions?"]}
+    cgi:{ar:["تقدر ترسل لنا المنتج نفسه أو صوراً من 6 جهات بمقاساته الحقيقية؟"],en:["Can you send the product itself, or photos from 6 sides with its real dimensions?"]}
   };
   return (extra[f.svc]?extra[f.svc][L]:[]).concat(base[L]);
 }
@@ -1828,7 +1803,7 @@ function understood(f,profile){
   s.q.filter(q=>!q.if||q.if(a)).forEach(q=>{
     const v=a[q.k];
     if(q.ty==="audit"){const sc=liScore(a);
-      if(sc!=null)rows.push([L==="ar"?"الفحص الفوري":"Instant check",(L==="ar"?nf(sc)+" / ١٠٠ — مؤشر أولي، والتدقيق الكامل منّا":sc+" / 100 — first signal; the full audit comes from us")]);return;}
+      if(sc!=null)rows.push([L==="ar"?"الفحص الفوري":"Instant check",(L==="ar"?nf(sc)+" / 100 — مؤشر أولي، والتدقيق الكامل منّا":sc+" / 100 — first signal; the full audit comes from us")]);return;}
     if(v&&(Array.isArray(v)?v.length:String(v).trim().length))rows.push([sv(q,L).q,lab(q,v)]);});
   return rows;
 }
@@ -1883,7 +1858,7 @@ function vSent(){
       <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></div>
     <h2 style="font-size:24px;margin-block-end:8px">${t("sentH")}</h2>
     <p style="font-size:14.5px;color:var(--ink-2);margin-block-end:8px">${t("sentP")}</p>
-    ${o&&o.svc==="li"?`<p style="font-size:14.5px;color:var(--ink-2);margin-block-end:8px">${L==="ar"?"الخطوة الجاية: يوصلك منّا على واتساب رابط «مقابلة الصوت» — ١٤ سؤالاً تعبّيها من جوالك في ١٠ دقائق، ومنها نكتب بصوتك.":"Next: we'll send you the voice interview link on WhatsApp — 14 questions you fill on your phone in 10 minutes, so we write in your voice."}</p>`:""}
+    ${o&&o.svc==="li"?`<p style="font-size:14.5px;color:var(--ink-2);margin-block-end:8px">${L==="ar"?"الخطوة الجاية: يوصلك منّا على واتساب رابط «مقابلة الصوت» — 14 سؤالاً تعبّيها من جوالك في 10 دقائق، ومنها نكتب بصوتك.":"Next: we'll send you the voice interview link on WhatsApp — 14 questions you fill on your phone in 10 minutes, so we write in your voice."}</p>`:""}
     <p class="mono" style="font-size:13px;color:var(--ink-3);margin-block-end:22px">#${o?o.no:""}</p>
     <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">
       <a class="btn btn-p" href="${waLink(o?clientBrief(o):"")}" target="_blank" rel="noopener">${L==="ar"?"أرسل الموجز على واتساب":"Send the brief on WhatsApp"}</a>
