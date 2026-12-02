@@ -428,8 +428,32 @@ select.inp{padding:7px 10px;font-size:13px}
 <div id="app"></div>
 <div class="toast" id="toast"></div>
 
+<!-- supabase-js (pinned). If it fails to load, the page falls back to the in-browser demo below. -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script>
 "use strict";
+
+/* ===================== 0. CONFIG — Supabase backend =====================
+   Public values only (safe in client code). Real protection is Row Level Security on the server.
+   LIVE = supabase-js loaded + config present. Otherwise the original demo (localStorage) runs unchanged.
+   Add ?demo=1 to the URL to force the demo. */
+const CONFIG={
+  url:"https://pcrxyycvlbixebiuszsl.supabase.co",
+  key:"sb_publishable_w8wFKHCJefnXnlHgb-C2TQ_65tc6V3e",
+  otpLength:6,              /* must match Auth → Providers → Email → "Email OTP Length" */
+  timeoutMs:20000
+};
+let SB=null;
+const LIVE=(()=>{
+  try{
+    if(/[?&]demo=1\b/.test(location.search))return false;
+    if(!(window.supabase&&window.supabase.createClient&&CONFIG.url&&CONFIG.key))return false;
+    SB=window.supabase.createClient(CONFIG.url,CONFIG.key,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}});
+    return true;
+  }catch(e){SB=null;return false;}
+})();
+/* live cache — real data lives in Supabase; this only mirrors what the signed-in user may read */
+const LV={state:"boot",user:null,prof:null,me:null,orders:[],isAdmin:false,adm:{orders:[],profs:[]},lastSent:null};
 
 /* ===================== 1. STORE ===================== */
 const KEY="11pen.v1";
@@ -440,9 +464,10 @@ const store={
     catch(e){/* private window / blocked storage — run in memory */}
     return this.d;
   },
-  save(){ try{localStorage.setItem(KEY,JSON.stringify(this.d));}catch(e){} },
-  me(){ return this.d.users.find(u=>u.id===this.d.session)||null; },
-  myOrders(){ const m=this.me(); return m?this.d.orders.filter(o=>o.uid===m.id):[]; }
+  /* LIVE: localStorage keeps UI prefs only (language) — never accounts or orders */
+  save(){ try{localStorage.setItem(KEY,JSON.stringify(LIVE?{lang:this.d.lang}:this.d));}catch(e){} },
+  me(){ if(LIVE)return LV.me; return this.d.users.find(u=>u.id===this.d.session)||null; },
+  myOrders(){ if(LIVE)return LV.me?LV.orders:[]; const m=this.me(); return m?this.d.orders.filter(o=>o.uid===m.id):[]; }
 };
 
 /* ===================== 2. LANGUAGE ===================== */
@@ -564,6 +589,17 @@ const T={
     paySub:"ضمن اشتراكي الشهري", payPack:"باقة مقطوعة", payCredit:"من رصيدي", payFree:"التجربة المجانية",
     noCredit:"رصيدك لا يغطي هذه الباقة — اشحن أو اختر طريقة ثانية",
     needPay:"اختر طريقة الدفع أولاً", colPay:"الدفع",
+    inboxL:"تفقّد بريدك", inboxNote:"أرسلنا الرمز إلى صندوق الوارد. قد يتأخر دقيقة — وإن ما وصل، تفقّد مجلد الرسائل غير المرغوبة أو اضغط «إعادة إرسال».",
+    phoneSoon:"غير موثّق — التحقق بالجوال قريباً",
+    netErr:"تعذّر الاتصال بالخادم — تأكد من الإنترنت وجرّب مرة ثانية",
+    rateErr:"انتظر دقيقة ثم أعد الإرسال",
+    codeBad:"الرمز غير صحيح أو انتهت صلاحيته — جرّب مرة ثانية أو اطلب رمزاً جديداً",
+    genErr:"صار خطأ غير متوقّع — جرّب بعد قليل",
+    noAcctLive:"ما لقينا حساباً بهذا البريد — أنشئ حساباً جديداً",
+    sending:"لحظة…", loadingTxt:"جارٍ التحميل…",
+    refL:"رقم طلبك",
+    sentPLive:"وصل طلبك إلى مكتب الوكالة، وتتابع مراحله من «طلباتي». نرد عليك خلال يوم عمل لتأكيد الخطة، ولا يُخصم شيء الآن. تحب تسرّعها؟ أرسل الموجز على واتساب أيضاً.",
+    signupSubLive:"ثلاثة حقول، ثم رمز على بريدك للتأكد إنك أنت.",
     reqStages:["استلمنا الطلب","الموجز والخطة","التنفيذ","مراجعتك","التسليم النهائي"],
     liStages:["استلمنا الطلب","ملف صوتك وتدقيق بروفايلك","منشورات الأسبوع لاعتمادك","النشر بعد «معتمد»","الردود والتقرير الأسبوعي"],
     mktStages:["استلمنا الطلب","ملف العميل والخطة","الحملة متوقّفة + ورقة الإطلاق","اعتمادك","التشغيل بضغطة منك أو منّا","المراقبة والتقرير الأسبوعي"]
@@ -684,6 +720,17 @@ const T={
     paySub:"Within my monthly subscription", payPack:"One-off package", payCredit:"From my credit", payFree:"Free trial",
     noCredit:"Your credit doesn't cover this package — top up or pick another route",
     needPay:"Pick how you're paying first", colPay:"Payment",
+    inboxL:"Check your inbox", inboxNote:"The code is on its way to your inbox. It can take a minute — if it doesn't arrive, check spam or press Resend.",
+    phoneSoon:"Not verified — mobile verification coming soon",
+    netErr:"Couldn't reach the server — check your connection and try again",
+    rateErr:"Wait a minute, then resend",
+    codeBad:"That code is wrong or has expired — try again or request a new one",
+    genErr:"Something unexpected went wrong — try again shortly",
+    noAcctLive:"No account with that email — create one instead",
+    sending:"One moment…", loadingTxt:"Loading…",
+    refL:"Your reference",
+    sentPLive:"Your request reached the agency desk; follow its stages under My requests. We reply within one business day to confirm the plan; nothing is charged now. Want to speed it up? Send the brief on WhatsApp too.",
+    signupSubLive:"Three fields, then one emailed code so we know it's you.",
     reqStages:["Received","Brief & plan","In production","Your review","Final delivery"],
     liStages:["Received","Your voice file & profile audit","This week's posts for your approval","Published after your «approved»","Replies & weekly report"],
     mktStages:["Received","Client file & plan","Campaign paused + launch sheet","Your approval","Switched on by you or us","Monitoring & weekly report"]
@@ -1158,6 +1205,226 @@ function copy(txt,msg){
 }
 const sv=(o,lang)=>o[lang]||o.ar;
 
+/* ===================== 5b. LIVE DATA LAYER (Supabase) ===================== */
+const isOwner=()=>{const m=store.me();return LIVE?!!(m&&LV.isAdmin):!!(m&&m.email===OWNER);};
+const trackOf=id=>id==="li"?"li":id==="mkt"?"mkt":"req";
+const findOrder=id=>(LIVE?LV.orders.concat(LV.adm.orders):store.d.orders).find(x=>String(x.id)===String(id))||null;
+const otpN=()=>LIVE?CONFIG.otpLength:6;
+function withTimeout(p){
+  return Promise.race([p,new Promise((_,rej)=>setTimeout(()=>rej(Object.assign(new Error("timeout"),{name:"TimeoutError"})),CONFIG.timeoutMs))]);
+}
+function busy(btn){if(btn&&btn.tagName==="BUTTON"){btn.disabled=true;btn.textContent=t("sending");}}
+/* every Supabase / network failure is shown in the page's own words, in the current language */
+function errText(e,ctx){
+  const m=String((e&&(e.message||e.error_description||e.msg))||e||""),c=String((e&&(e.code||e.error_code))||""),st=e&&e.status,mc=m+" "+c;
+  if(st===429||/rate.?limit|over_\w*_rate|only request this after|too many/i.test(mc))return t("rateErr");
+  if((e&&(e.name==="AuthRetryableFetchError"||e.name==="TimeoutError"))||/failed to fetch|networkerror|network request|load failed|timeout/i.test(m))return t("netErr");
+  if(ctx==="verify"&&(/otp_expired|expired|invalid|token/i.test(mc)||st===401||st===403))return t("codeBad");
+  if(ctx==="in"&&/otp_disabled|signups? not allowed|user_not_found|not found/i.test(mc))return t("noAcctLive");
+  if(/email_address_invalid|invalid.{0,20}email|email.{0,20}invalid/i.test(mc))return t("badEmail");
+  return t("genErr");
+}
+/* order reference, same shape as the database default (11P-YYMM-00000), made here so the stored brief carries it */
+function newRef(){const d=new Date();return "11P-"+String(d.getUTCFullYear()).slice(2)+String(d.getUTCMonth()+1).padStart(2,"0")+"-"+String(Math.floor(Math.random()*100000)).padStart(5,"0");}
+function rowToOrder(r){
+  const pay=r.pay||"pack",price=(PACKS[r.service]||{p:0}).p;
+  return {id:r.id,no:r.ref||String(r.id),uid:r.user_id,svc:r.service,a:r.answers||{},date:r.created_at,
+    stage:Math.max(0,r.stage|0),note:r.agency_note||"",upd:r.updated_at||r.created_at,pay,
+    amount:(pay==="pack"||pay==="credit")?price:0,free:pay==="free",brief:r.brief||"",
+    ai:r.ai_reply||"",aiStatus:r.ai_status||"new",ev:[]};
+}
+function attachEvents(list,evs){const by={};(evs||[]).forEach(e=>{(by[e.order_id]=by[e.order_id]||[]).push(e);});list.forEach(o=>{o.ev=by[o.id]||[];});}
+/* the date each stage was reached, from order_events (written by the database trigger) */
+function stageDates(o){const at=[];(o.ev||[]).forEach(e=>{if(e.stage!=null)at[e.stage]=e.at;});return at;}
+/* the four profile answers live in the first order that carried them — no extra table needed */
+function profileFrom(orders,company){
+  const o=orders.find(x=>x.a&&(x.a.biz||x.a.offer));
+  return o?{biz:o.a.biz||company||"",offer:o.a.offer||"",who:o.a.who||"",edge:o.a.edge||""}:null;
+}
+function briefClient(b){
+  const ls=String(b||"").split("\n"),i=ls.indexOf("■ العميل"),x=i>-1?(ls[i+1]||"").split(" · "):[];
+  return {name:x[0]&&x[0]!=="—"?x[0]:"",email:x[1]&&x[1]!=="—"?x[1]:"",phone:String(x[2]||"").replace(/^\+966/,"").replace(/^—$/,"")};
+}
+function buildMe(){
+  const u=LV.user,p=LV.prof||{};
+  if(!u){LV.me=null;return;}
+  LV.me={id:u.id,email:String(u.email||"").toLowerCase(),name:p.name||"",phone:p.phone||"",company:p.company||"",
+    date:p.created_at||u.created_at,plan:PLANS.some(x=>x.id===p.plan)?p.plan:null,trial:p.plan==="trial",
+    credit:p.credit|0,trialUsed:LV.orders.some(o=>o.pay==="free"),profile:profileFrom(LV.orders,p.company),phoneVerified:false};
+}
+function profToUser(p,mails){
+  const own=LV.adm.orders.filter(o=>o.uid===p.id);
+  return {id:p.id,name:p.name||"—",email:mails[p.id]||(LV.user&&p.id===LV.user.id?LV.user.email:""),phone:p.phone||"",
+    plan:PLANS.some(x=>x.id===p.plan)?p.plan:null,trial:p.plan==="trial",credit:p.credit|0,date:p.created_at,
+    profile:profileFrom(own,p.company)||(p.company?{biz:p.company}:null)};
+}
+function userOf(o){
+  if(!LIVE)return store.d.users.find(x=>x.id===o.uid)||{};
+  if(LV.me&&o.uid===LV.me.id)return LV.me;
+  const u=LV.adm.profs.find(x=>x.id===o.uid);if(u)return u;
+  return briefClient(o.brief);
+}
+async function liveLoad(){
+  if(!LV.user){buildMe();return;}
+  const uid=LV.user.id;
+  const [pr,or,ad]=await Promise.all([
+    withTimeout(SB.from("profiles").select("*").eq("id",uid).maybeSingle()),
+    withTimeout(SB.from("orders").select("*").eq("user_id",uid).order("created_at",{ascending:true})),
+    withTimeout(SB.rpc("is_admin")).catch(e=>({error:e}))
+  ]);
+  if(pr.error)throw pr.error;
+  if(or.error)throw or.error;
+  if(pr.data)LV.prof=pr.data;
+  LV.orders=(or.data||[]).map(rowToOrder).filter(o=>svc(o.svc));
+  LV.isAdmin=!ad.error&&ad.data===true;
+  if(LV.orders.length){
+    const ev=await withTimeout(SB.from("order_events").select("order_id,at,kind,stage,note").in("order_id",LV.orders.map(o=>o.id)).order("at",{ascending:true})).catch(e=>({error:e}));
+    if(!ev.error)attachEvents(LV.orders,ev.data);
+  }
+  buildMe();
+  if(LV.isAdmin)await liveLoadAdmin();
+}
+async function liveLoadAdmin(){
+  const [or,pr]=await Promise.all([
+    withTimeout(SB.from("orders").select("*").order("created_at",{ascending:true})),
+    withTimeout(SB.from("profiles").select("*").order("created_at",{ascending:true})).catch(e=>({error:e}))
+  ]);
+  if(or.error)throw or.error;
+  LV.adm.orders=(or.data||[]).map(rowToOrder).filter(o=>svc(o.svc));
+  const mails={};LV.adm.orders.forEach(o=>{const c=briefClient(o.brief);if(c.email)mails[o.uid]=c.email;});
+  LV.adm.profs=(pr.error?[]:(pr.data||[])).map(p=>profToUser(p,mails));
+}
+/* make sure the signed-in user has a profiles row (name is required) */
+async function ensureProfile(a){
+  const u=LV.user,md=u.user_metadata||{};
+  let row=null;
+  if(a&&a.mode==="up")row={id:u.id,name:a.name,phone:a.phone||null,lang:L};
+  else{
+    const {data,error}=await withTimeout(SB.from("profiles").select("*").eq("id",u.id).maybeSingle());
+    if(error)throw error;
+    if(data)return data;
+    row={id:u.id,name:md.name||String(u.email||"").split("@")[0]||"—",phone:md.phone||null,lang:L};
+  }
+  const {data,error}=await withTimeout(SB.from("profiles").upsert(row,{onConflict:"id"}).select().single());
+  if(error)throw error;
+  return data;
+}
+/* plan / credit bookkeeping: same UI as before, but written to profiles.plan + profiles.credit */
+async function persistMe(extra){
+  if(!LIVE){store.save();return true;}
+  const m=LV.me;if(!m)return false;
+  const row=Object.assign({plan:m.plan||(m.trial?"trial":null),credit:Math.max(0,m.credit|0)},extra||{});
+  try{
+    const {data,error}=await withTimeout(SB.from("profiles").update(row).eq("id",m.id).select().maybeSingle());
+    if(error)throw error;
+    if(data)LV.prof=data;
+    return true;
+  }catch(e){toast(errText(e));await liveLoad().catch(()=>{});return false;}
+}
+function liveReset(){LV.user=null;LV.prof=null;LV.me=null;LV.orders=[];LV.isAdmin=false;LV.adm={orders:[],profs:[]};LV.lastSent=null;LV.state="out";}
+function hasStoredSession(){try{return Object.keys(localStorage).some(k=>/^sb-.+-auth-token$/.test(k));}catch(e){return false;}}
+let refreshing=false;
+function liveRefresh(){
+  if(!LIVE||!LV.user||refreshing)return;
+  refreshing=true;
+  liveLoad().then(()=>{refreshing=false;if(S.view==="dash"||S.view==="sent")render();})
+            .catch(e=>{refreshing=false;toast(errText(e));});
+}
+async function liveBoot(){
+  try{
+    const {data}=await withTimeout(SB.auth.getSession());
+    LV.user=data&&data.session?data.session.user:null;
+    if(LV.user){
+      await liveLoad();
+      if(!LV.prof){LV.prof=await ensureProfile(null);buildMe();}
+      LV.state="in";if(S.view==="home")S.view="dash";
+    }else LV.state="out";
+  }catch(e){
+    if(LV.user&&!LV.me)buildMe();
+    LV.state=LV.me?"in":"out";
+    if(LV.state==="in"&&S.view==="home")S.view="dash";
+    toast(errText(e));
+  }
+  render();
+  SB.auth.onAuthStateChange((ev,session)=>{
+    /* never await Supabase inside this callback — defer */
+    setTimeout(()=>{
+      if(ev==="SIGNED_OUT"){if(LV.user){liveReset();S.view="home";S.flow=null;render();}}
+      else if(ev==="SIGNED_IN"&&session&&!LV.user&&S.view!=="auth"){
+        LV.user=session.user;
+        liveLoad().then(()=>{LV.state="in";S.view="dash";render();}).catch(e=>toast(errText(e)));
+      }
+      else if(session&&LV.user&&session.user&&session.user.id===LV.user.id)LV.user=session.user;
+    },0);
+  });
+}
+async function liveSendCode(a,btn){
+  busy(btn);
+  try{
+    const opts={shouldCreateUser:a.mode==="up"};
+    if(a.mode==="up")opts.data={name:a.name,phone:a.phone};
+    const {error}=await withTimeout(SB.auth.signInWithOtp({email:a.email,options:opts}));
+    if(error)throw error;
+    a.err=null;a.step=1;return true;
+  }catch(e){a.err=errText(e,a.mode);return false;}
+  finally{render();}
+}
+async function liveVerify(btn){
+  const a=S.auth,tok=otpVal();
+  if(!a||S.busy)return;
+  if(tok.length!==otpN()){a.err=t("wrongCode");render();return;}
+  S.busy=true;busy(btn);
+  try{
+    const {data,error}=await withTimeout(SB.auth.verifyOtp({email:a.email,token:tok,type:"email"}));
+    if(error)throw error;
+    LV.user=data.user||(data.session&&data.session.user);
+    LV.prof=await ensureProfile(a);
+    await liveLoad();
+  }catch(e){
+    if(!LV.user){S.busy=false;a.err=errText(e,"verify");render();return;}
+    toast(errText(e));buildMe();          /* signed in, but a follow-up read failed — carry on */
+  }
+  S.busy=false;LV.state="in";a.err=null;finishAuth(a);
+}
+async function liveSend(f,route,btn){
+  if(S.busy)return;
+  const me=store.me();
+  S.busy=true;busy(btn);
+  const firstProfile=!me.profile;
+  const prof=me.profile||{biz:f.a.biz,offer:f.a.offer,who:f.a.who,edge:f.a.edge};
+  const newCredit=f.pay==="credit"?(me.credit||0)-route.amt:me.credit;
+  /* the brief is built exactly as the page builds it, with the profile + credit as they stand after this send */
+  const meAfter=Object.assign({},me,{profile:prof,credit:newCredit,trialUsed:me.trialUsed||f.pay==="free"});
+  const draft={id:null,no:"",uid:me.id,svc:f.svc,a:f.a,date:new Date().toISOString(),stage:0,note:"",free:f.pay==="free",pay:f.pay,amount:route.amt};
+  let row=null,lastErr=null;
+  for(let i=0;i<3&&!row;i++){
+    draft.no=newRef();
+    const r=await withTimeout(SB.from("orders").insert({ref:draft.no,user_id:me.id,service:f.svc,track:trackOf(f.svc),
+      answers:f.a,brief:briefText(draft,meAfter),pay:f.pay,stage:0,ai_status:"new"}).select().single()).catch(e=>({error:e}));
+    if(r.error){lastErr=r.error;if(r.error.code==="23505")continue;break;}
+    row=r.data;
+  }
+  S.busy=false;
+  if(!row){toast(errText(lastErr));render();return;}
+  me.profile=prof;if(f.pay==="free")me.trialUsed=true;if(f.pay==="credit")me.credit=newCredit;
+  const o=rowToOrder(row);LV.orders.push(o);LV.lastSent=o;
+  S.view="sent";S.flow=null;render();
+  const extra={};if(firstProfile&&prof.biz)extra.company=prof.biz;
+  if(f.pay==="credit"||Object.keys(extra).length)await persistMe(extra);
+  liveRefresh();                         /* pulls the 'created' event logged by the database */
+}
+async function liveSaveOrder(id,btn){
+  const ni=document.querySelector(`[data-note="${id}"]`),si=document.querySelector(`[data-stage="${id}"]`);
+  const patch={};if(ni)patch.agency_note=ni.value.trim();if(si)patch.stage=parseInt(si.value,10);
+  busy(btn);
+  const r=await withTimeout(SB.from("orders").update(patch).eq("id",id).select("id")).catch(e=>({error:e}));
+  if(r.error){toast(errText(r.error));render();return;}
+  if(!r.data||!r.data.length){toast(t("ownerOnly"));render();return;}
+  toast(t("noteSaved"));
+  await liveLoad().catch(e=>toast(errText(e)));
+  render();
+}
+
 /* ===================== 6. STATE ===================== */
 let S={view:"home",tab:"start",auth:null,flow:null};
 
@@ -1308,13 +1575,14 @@ function plansMarkup(cur){
 /* ---------- auth ---------- */
 function vAuth(){
   const a=S.auth;
-  const dots=n=>[0,1,2].map(i=>`<span class="step-d ${i<n?"done":""} ${i===n?"on":""}"></span>`).join("");
+  const dots=n=>(LIVE?[0,1]:[0,1,2]).map(i=>`<span class="step-d ${i<n?"done":""} ${i===n?"on":""}"></span>`).join("");
+  const otpBoxes=`<div class="otp-row" id="otp">${Array.from({length:otpN()},(_,i)=>`<input inputmode="numeric" maxlength="1" data-i="${i}" aria-label="${i+1}">`).join("")}</div>`;
   let body="";
 
   if(a.step===0&&a.mode==="up"){
     body=`<div class="steps">${dots(0)}<span class="step-t">${L==="ar"?"بياناتك":"Your details"}</span></div>
       <h2 style="font-size:23px;margin-block-end:6px">${t("signup")}</h2>
-      <p style="font-size:14px;color:var(--ink-2);margin-block-end:22px">${L==="ar"?"ثلاثة حقول، ثم رمزان للتأكد إنك أنت.":"Three fields, then two codes so we know it's you."}</p>
+      <p style="font-size:14px;color:var(--ink-2);margin-block-end:22px">${LIVE?t("signupSubLive"):(L==="ar"?"ثلاثة حقول، ثم رمزان للتأكد إنك أنت.":"Three fields, then two codes so we know it's you.")}</p>
       <div class="f"><label for="a-name">${t("name")}</label>
         <input class="inp" id="a-name" value="${esc(a.name||"")}" autocomplete="name"></div>
       <div class="f"><label for="a-mail">${t("email")}</label>
@@ -1342,8 +1610,10 @@ function vAuth(){
     body=`<div class="steps">${dots(1)}<span class="step-t">${t("verifyEmail")}</span></div>
       <h2 style="font-size:23px;margin-block-end:6px">${t("verifyEmail")}</h2>
       <p style="font-size:14px;color:var(--ink-2)">${t("codeSentE")} <span class="mono">${esc(a.email)}</span></p>
-      <div class="sim"><span class="sim-l">${esc(t("simLabel"))}</span><b>${a.eCode}</b><span>${esc(t("simNoteE"))}</span></div>
-      <div class="otp-row" id="otp">${[0,1,2,3,4,5].map(i=>`<input inputmode="numeric" maxlength="1" data-i="${i}" aria-label="${i+1}">`).join("")}</div>
+      ${LIVE
+        ?`<div class="sim"><span class="sim-l">${esc(t("inboxL"))}</span><span>${esc(t("inboxNote"))}</span></div>`
+        :`<div class="sim"><span class="sim-l">${esc(t("simLabel"))}</span><b>${a.eCode}</b><span>${esc(t("simNoteE"))}</span></div>`}
+      ${otpBoxes}
       ${a.err?`<p class="err" style="margin-block-start:10px">${esc(a.err)}</p>`:""}
       <button class="btn btn-p btn-blk" style="margin-block-start:18px" data-a="verify1">${t("verify")}</button>
       <button class="btn btn-g btn-blk btn-sm" style="margin-block-start:8px" data-a="resend1">${t("resend")}</button>`;
@@ -1360,8 +1630,8 @@ function vAuth(){
   }
 
   return `${header()}<main class="wrap tight" style="padding-block:40px 60px">
-    <div class="banner warn" style="margin-block-end:20px">
-      <b>${esc(t("demoBadge"))}</b><span class="sp">${esc(t("demoNote"))}</span></div>
+    ${LIVE?"":`<div class="banner warn" style="margin-block-end:20px">
+      <b>${esc(t("demoBadge"))}</b><span class="sp">${esc(t("demoNote"))}</span></div>`}
     <div class="card">${body}</div>
     <p style="text-align:center;margin-block-start:18px">
       <button class="btn btn-g btn-sm" data-go="home">${t("cancel")}</button></p>
@@ -1372,7 +1642,7 @@ function vAuth(){
 function vDash(){
   const me=store.me();
   if(!me){S.view="home";return vHome();}
-  const owner=me.email===OWNER;
+  const owner=isOwner();
   const n=store.myOrders().length;
   const tabs=[["start",t("tabStart")],["orders",t("tabOrders")+(n?` <span class="cnt">${nf(n)}</span>`:"")],
               ["plans",t("tabPlans")],["acct",t("tabAcct")]];
@@ -1394,7 +1664,7 @@ function pStart(me){
       ${svg(s.ic,"svc-ic")}
       <span class="svc-n">${esc(sv(s,L).n)}</span>
       <span class="svc-b">${esc(sv(s,L).b)}</span>
-      ${me.email===OWNER?`<span class="svc-lib">${esc(s.lib)}</span>`:""}
+      ${isOwner()?`<span class="svc-lib">${esc(s.lib)}</span>`:""}
       <span class="plan-vat">${t("packPrice")}: <span class="mono">${nf(PACKS[s.id].p)}</span> ${t("riyal")}</span>
     </button>`).join("");
   const trialBar=me.trial&&!me.trialUsed
@@ -1434,7 +1704,7 @@ const stagesFor=id=>(id==="mkt"&&T[L].mktStages)||(id==="li"&&T[L].liStages)||T[
 const approveAt=id=>id==="li"?2:3;
 const payLabel=o=>({free:t("payFree"),sub:t("paySub"),pack:t("payPack"),credit:t("payCredit")}[o.pay]||t("payPack"));
 function orderCard(o){
-  const s=svc(o.svc), stages=stagesFor(o.svc);
+  const s=svc(o.svc), stages=stagesFor(o.svc), at=stageDates(o);
   const ap=o.stage===approveAt(o.svc);
   const pill=ap?`<span class="pill wait">${t("awaiting")}</span>`:`<span class="pill live">${esc(stages[o.stage])}</span>`;
   const pay=`<span class="pill ${o.pay==="free"?"free":""}">${esc(payLabel(o))}${o.amount?` · ${nf(o.amount)}`:""}</span>`;
@@ -1444,13 +1714,14 @@ function orderCard(o){
       ${pill}${pay}<span class="ord-d">${esc(dfmt(o.date))} · <span class="mono">#${o.no}</span></span></div>
     <div class="track">${stages.map((lab,i)=>`
       <div class="tstep ${i<o.stage?"done":""} ${i===o.stage?"now":""}">
-        <span class="tbar"></span><span class="tlab">${esc(lab)}</span></div>`).join("")}</div>
+        <span class="tbar"></span><span class="tlab">${esc(lab)}${at[i]&&i<=o.stage?`<br><span style="font-size:11px;color:var(--ink-3)">${esc(dfmt(at[i]))}</span>`:""}</span></div>`).join("")}</div>
+    ${o.ai?`<div class="ord-b"><b style="font-family:var(--ff-d)">${t("agencySays")}</b><span style="white-space:pre-wrap">${esc(o.ai)}</span></div>`:""}
     ${o.note?`<div class="ord-b"><b style="font-family:var(--ff-d)">${t("agencySays")}</b><span>${esc(o.note)}</span>
       <span style="font-size:12px;color:var(--ink-3)">${t("lastUpd")} ${esc(dfmt(o.upd||o.date))}</span></div>`:""}
     ${ap&&o.svc==="li"?`<div class="ord-b"><span>${L==="ar"?"منشورات هذا الأسبوع بانتظارك في الرابط الذي وصلك على واتساب. افتحه، واعتمد كل منشور أو اطلب تعديله من هناك.":"This week's posts are waiting for you at the link we sent on WhatsApp. Open it and approve or request changes for each post there."}</span></div>`:""}
     ${ap&&o.svc!=="li"?`<div class="ord-b"><span>${L==="ar"?"ننتظر اعتمادك لورقة الإطلاق التي وصلتك.":"We're waiting for your approval of the launch sheet we sent."}</span>
       <a class="btn btn-p btn-sm" style="align-self:flex-start" href="${waLink((L==="ar"?"معتمد — طلب #":"Approved — request #")+o.no)}" target="_blank" rel="noopener">${L==="ar"?"أرسل «معتمد» على واتساب":"Send “approved” on WhatsApp"}</a></div>`:""}
-    ${(store.me()||{}).email===OWNER?`<div class="ord-b"><button class="btn btn-s btn-sm" style="align-self:flex-start" data-brief="${o.id}">${t("copyBrief")}</button></div>`:""}
+    ${isOwner()?`<div class="ord-b"><button class="btn btn-s btn-sm" style="align-self:flex-start" data-brief="${o.id}">${t("copyBrief")}</button></div>`:""}
   </div>`;
 }
 
@@ -1466,8 +1737,8 @@ function pAcct(me){
     <div class="row"><span class="k">${t("name")}</span><span class="v">${esc(me.name)}</span></div>
     <div class="row"><span class="k">${t("email")}</span><span class="v mono">${esc(me.email)}</span>
       <span class="pill live">${t("verified")}</span></div>
-    <div class="row"><span class="k">${t("phone")}</span><span class="v mono">+966 ${esc(me.phone)}</span>
-      <span class="pill live">${t("verified")}</span></div>
+    <div class="row"><span class="k">${t("phone")}</span><span class="v mono">${me.phone?"+966 "+esc(me.phone):"—"}</span>
+      ${LIVE?`<span class="pill">${t("phoneSoon")}</span>`:`<span class="pill live">${t("verified")}</span>`}</div>
     <div class="row"><span class="k">${t("plan")}</span>
       <span class="v">${p?esc(sv(p,L).n)+" — "+nf(p.price)+" "+t("riyal")+" "+t("perMonth"):(me.trial?t("trial"):t("noPlan"))}</span>
       <button class="btn btn-s btn-sm" data-tab="plans">${me.plan?t("edit"):t("choose")}</button></div>
@@ -1477,28 +1748,28 @@ function pAcct(me){
     ${pf?`<div class="row"><span class="k">${t("company")}</span><span class="v">${esc(pf.biz||"—")}</span></div>
     <div class="row"><span class="k">${L==="ar"?"ما تقدّمه":"What you offer"}</span><span class="v" style="font-weight:400">${esc(pf.offer||"—")}</span></div>`:""}
   </div>
-  <div class="banner warn" style="margin-block-start:22px"><b>${esc(t("demoBadge"))}</b><span class="sp">${esc(t("demoNote"))}</span></div>`;
+  ${LIVE?"":`<div class="banner warn" style="margin-block-start:22px"><b>${esc(t("demoBadge"))}</b><span class="sp">${esc(t("demoNote"))}</span></div>`}`;
 }
 
 function pAdmin(){
-  const us=store.d.users, os=store.d.orders.slice().reverse();
+  const us=LIVE?LV.adm.profs:store.d.users, os=(LIVE?LV.adm.orders:store.d.orders).slice().reverse();
   const stages=T[L].reqStages;
   const clients=us.length?`<div class="tblwrap"><table><thead><tr>
       <th>${t("colName")}</th><th>${t("colMail")}</th><th>${t("colPhone")}</th><th>${t("colPlan")}</th><th>${t("colDate")}</th></tr></thead>
       <tbody>${us.map(u=>{const p=PLANS.find(x=>x.id===u.plan);
         return `<tr><td>${esc(u.name)}${u.profile&&u.profile.biz?`<br><span style="color:var(--ink-3);font-size:12px">${esc(u.profile.biz)}</span>`:""}</td>
-        <td><span class="mono">${esc(u.email)}</span></td><td><span class="mono">+966${esc(u.phone)}</span></td>
+        <td><span class="mono">${esc(u.email)}</span></td><td><span class="mono">${u.phone?"+966"+esc(u.phone):"—"}</span></td>
         <td>${p?esc(sv(p,L).n):(u.trial?`<span class="pill free">${t("trial")}</span>`:`<span style="color:var(--ink-3)">${t("noPlan")}</span>`)}</td>
         <td><span class="mono">${esc(dfmt(u.date))}</span></td></tr>`;}).join("")}</tbody></table></div>`
     :`<div class="empty"><h3>${t("noClients")}</h3></div>`;
 
   const reqs=os.length?`<div class="tblwrap"><table><thead><tr>
       <th>#</th><th>${t("colSvc")}</th><th>${t("colClient")}</th><th>${t("colPay")}</th><th>${t("colStage")}</th><th>${t("stageNote")}</th><th>${t("colAct")}</th></tr></thead>
-      <tbody>${os.map(o=>{const u=us.find(x=>x.id===o.uid)||{name:"—"};const s=svc(o.svc);
+      <tbody>${os.map(o=>{const u=(LIVE?userOf(o):us.find(x=>x.id===o.uid))||{name:"—"};const s=svc(o.svc);
         return `<tr>
         <td><span class="mono">${o.no}</span></td>
         <td>${esc(sv(s,L).n)}</td>
-        <td>${esc(u.name)}<br><span style="color:var(--ink-3);font-size:12px" class="mono">${esc(u.email||"")}</span></td>
+        <td>${esc(u.name||"—")}<br><span style="color:var(--ink-3);font-size:12px" class="mono">${esc(u.email||"")}</span>${LIVE&&u.phone?`<br><span style="color:var(--ink-3);font-size:12px" class="mono">+966${esc(u.phone)}</span>`:""}</td>
         <td><span class="pill ${o.pay==="free"?"free":""}">${esc(payLabel(o))}</span>${o.amount?`<br><span class="mono" style="font-size:12px">${nf(o.amount)} ${t("riyal")}</span>`:""}</td>
         <td><select class="inp" data-stage="${o.id}">${stagesFor(o.svc).map((lab,i)=>
             `<option value="${i}" ${i===o.stage?"selected":""}>${esc(lab)}</option>`).join("")}</select></td>
@@ -1852,17 +2123,23 @@ function vReview(){
   </div></main>`;
 }
 function vSent(){
-  const o=store.d.orders[store.d.orders.length-1];
+  const o=LIVE?LV.lastSent:store.d.orders[store.d.orders.length-1];
   return `${header()}<main class="wrap tight" style="padding-block:60px"><div class="card" style="text-align:center">
     <div style="width:46px;height:46px;border-radius:50%;background:var(--ok-soft);color:var(--ok);display:grid;place-items:center;margin:0 auto 16px">
       <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></div>
     <h2 style="font-size:24px;margin-block-end:8px">${t("sentH")}</h2>
-    <p style="font-size:14.5px;color:var(--ink-2);margin-block-end:8px">${t("sentP")}</p>
+    <p style="font-size:14.5px;color:var(--ink-2);margin-block-end:8px">${LIVE?t("sentPLive"):t("sentP")}</p>
     ${o&&o.svc==="li"?`<p style="font-size:14.5px;color:var(--ink-2);margin-block-end:8px">${L==="ar"?"الخطوة الجاية: يوصلك منّا على واتساب رابط «مقابلة الصوت» — 14 سؤالاً تعبّيها من جوالك في 10 دقائق، ومنها نكتب بصوتك.":"Next: we'll send you the voice interview link on WhatsApp — 14 questions you fill on your phone in 10 minutes, so we write in your voice."}</p>`:""}
-    <p class="mono" style="font-size:13px;color:var(--ink-3);margin-block-end:22px">#${o?o.no:""}</p>
+    ${LIVE
+      ?`<p style="font-size:13px;color:var(--ink-3);margin-block-end:22px">${t("refL")} <span class="mono" style="font-size:15px;color:var(--ink);font-weight:600">${esc(o?o.no:"")}</span></p>
+    <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">
+      <button class="btn btn-p" data-tab="orders">${t("goOrders")}</button>
+      <a class="btn btn-s" href="${waLink(o?clientBrief(o):"")}" target="_blank" rel="noopener">${L==="ar"?"أرسل الموجز على واتساب":"Send the brief on WhatsApp"}</a>
+      <button class="btn btn-s" data-cbrief="1">${t("copyBrief")}</button></div>`
+      :`<p class="mono" style="font-size:13px;color:var(--ink-3);margin-block-end:22px">#${o?o.no:""}</p>
     <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">
       <a class="btn btn-p" href="${waLink(o?clientBrief(o):"")}" target="_blank" rel="noopener">${L==="ar"?"أرسل الموجز على واتساب":"Send the brief on WhatsApp"}</a>
-      <button class="btn btn-s" data-tab="orders">${t("goOrders")}</button></div>
+      <button class="btn btn-s" data-tab="orders">${t("goOrders")}</button></div>`}
     <div style="border-block-start:1px solid var(--rule);margin-block-start:26px;padding-block-start:20px">
       <p style="font-size:13.5px;color:var(--ink-2);margin-block-end:12px">${t("contactH")}</p>
       <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">
@@ -1877,15 +2154,15 @@ function vSent(){
 /* ===================== 9. BRIEF EXPORT ===================== */
 const waLink=txt=>"https://wa.me/"+String(CONTACT.wa).replace(/\D/g,"")+(txt?"?text="+encodeURIComponent(txt):"");
 function clientBrief(o){
-  const u=store.d.users.find(x=>x.id===o.uid)||{}; const s=svc(o.svc);
+  const u=userOf(o); const s=svc(o.svc);
   const fake={svc:o.svc,a:o.a}; const L0=L; L="ar";
   const rows=understood(fake,u.profile); L=L0;
   const lines=[`طلب #${o.no} — ${sv(s,"ar").n}`,`${u.name||""} · +966${u.phone||""}`,""];
   rows.forEach(([k,v])=>lines.push(`${k}: ${v}`));
   return lines.join("\n");
 }
-function briefText(o){
-  const u=store.d.users.find(x=>x.id===o.uid)||{};
+function briefText(o,uu){
+  const u=uu||userOf(o);
   const s=svc(o.svc);
   const fake={svc:o.svc,a:o.a};
   const L0=L; L="ar";                      /* the brief is always Arabic — it is pasted into /عميل */
@@ -1925,6 +2202,10 @@ function render(){
   document.documentElement.lang=L;
   document.documentElement.dir=T[L].dir;
   const v=S.view;
+  if(LIVE&&LV.state==="boot"&&hasStoredSession()){
+    $("#app").innerHTML=`${header()}<main class="wrap" style="padding-block:60px"><div class="empty"><h3>${esc(t("loadingTxt"))}</h3></div></main>`;
+    return;
+  }
   $("#app").innerHTML =
     v==="home"?vHome():
     v==="auth"?vAuth():
@@ -1940,21 +2221,22 @@ function wireOtp(){
   ins.forEach((el,i)=>{
     el.addEventListener("input",()=>{
       el.value=el.value.replace(/\D/g,"").slice(0,1);
-      if(el.value&&i<5)ins[i+1].focus();
+      if(el.value&&i<ins.length-1)ins[i+1].focus();
     });
     el.addEventListener("keydown",e=>{
       if(e.key==="Backspace"&&!el.value&&i>0)ins[i-1].focus();
       if(e.key==="Enter")doVerify();
     });
     el.addEventListener("paste",e=>{
-      const d=(e.clipboardData||window.clipboardData).getData("text").replace(/\D/g,"").slice(0,6);
-      if(d.length){e.preventDefault();ins.forEach((x,j)=>x.value=d[j]||"");ins[Math.min(d.length,5)].focus();}
+      const d=(e.clipboardData||window.clipboardData).getData("text").replace(/\D/g,"").slice(0,ins.length);
+      if(d.length){e.preventDefault();ins.forEach((x,j)=>x.value=d[j]||"");ins[Math.min(d.length,ins.length-1)].focus();}
     });
   });
 }
 const otpVal=()=>[].slice.call(document.querySelectorAll("#otp input")).map(i=>i.value).join("");
 
 function doVerify(){
+  if(LIVE){liveVerify(document.querySelector('[data-a="verify1"]'));return;}
   const a=S.auth;
   const want=a.step===1?a.eCode:a.pCode;
   if(otpVal()!==want){a.err=t("wrongCode");render();return;}
@@ -1969,6 +2251,9 @@ function doVerify(){
     store.d.session=a.found.id;
   }
   store.save();
+  finishAuth(a);
+}
+function finishAuth(a){
   const wantS=a.wantSvc;
   if(wantS&&svc(wantS)){S.auth=null;S.view="flow";S.flow={svc:wantS,i:0,a:{},pay:null};render();return;}
   S.view="dash";S.tab="start";S.auth=null;render();
@@ -1983,19 +2268,31 @@ function saveField(){
 }
 
 document.addEventListener("click",e=>{
-  const el=e.target.closest("[data-go],[data-lang],[data-auth],[data-logout],[data-tab],[data-svc],[data-plan],[data-trial],[data-scroll],[data-copy],[data-a],[data-opt],[data-wz],[data-brief],[data-savenote],[data-pay],[data-top]");
+  const el=e.target.closest("[data-go],[data-lang],[data-auth],[data-logout],[data-tab],[data-svc],[data-plan],[data-trial],[data-scroll],[data-copy],[data-a],[data-opt],[data-wz],[data-brief],[data-savenote],[data-pay],[data-top],[data-cbrief]");
   if(!el)return;
   const d=el.dataset;
 
-  if(d.lang){L=L==="ar"?"en":"ar";store.d.lang=L;store.save();render();return;}
+  if(d.lang){L=L==="ar"?"en":"ar";store.d.lang=L;store.save();
+    if(LIVE&&LV.me)SB.from("profiles").update({lang:L}).eq("id",LV.me.id).then(()=>{},()=>{});
+    render();return;}
   if(d.go){S.view=d.go;S.auth=null;S.flow=null;render();return;}
   if(d.copy!==undefined){copy(d.copy);return;}
   if(d.scroll){const n=document.getElementById(d.scroll);if(n)n.scrollIntoView({behavior:"smooth",block:"start"});return;}
 
   if(d.auth){S.view="auth";S.auth={mode:d.auth,step:0};render();return;}
-  if(d.logout){store.d.session=null;store.save();S.view="home";render();return;}
+  if(d.logout){
+    if(LIVE){
+      busy(el);
+      const out=()=>{liveReset();S.view="home";S.flow=null;render();};
+      SB.auth.signOut().then(r=>r&&r.error?SB.auth.signOut({scope:"local"}):null).catch(()=>SB.auth.signOut({scope:"local"}).catch(()=>{})).then(out,out);
+      return;
+    }
+    store.d.session=null;store.save();S.view="home";render();return;}
 
-  if(d.tab){S.view="dash";S.tab=d.tab;render();return;}
+  if(d.tab){S.view="dash";S.tab=d.tab;render();
+    if(LIVE&&(d.tab==="orders"||d.tab==="admin"))liveRefresh();
+    return;}
+  if(d.cbrief){const o=LIVE?LV.lastSent:null;if(o)copy(clientBrief(o),t("briefCopied"));return;}
 
   if(d.svc){
     if(!store.me()){S.view="auth";S.auth={mode:"up",step:0,wantSvc:d.svc};render();return;}
@@ -2005,16 +2302,20 @@ document.addEventListener("click",e=>{
   if(d.plan){
     const me=store.me();
     if(!me){S.view="auth";S.auth={mode:"up",step:0};render();return;}
-    me.plan=d.plan;store.save();
-    toast(L==="ar"?"تم اختيار الباقة — نتواصل معك لإتمام الدفع":"Plan selected — we'll contact you to complete payment");
-    S.view="dash";S.tab="plans";render();return;
+    me.plan=d.plan;
+    const done=()=>{toast(L==="ar"?"تم اختيار الباقة — نتواصل معك لإتمام الدفع":"Plan selected — we'll contact you to complete payment");
+      S.view="dash";S.tab="plans";render();};
+    if(LIVE){busy(el);persistMe().then(ok=>ok?done():render());return;}
+    store.save();done();return;
   }
   if(d.trial){
     const me=store.me();
     if(!me){S.view="auth";S.auth={mode:"up",step:0};render();return;}
-    me.trial=true;store.save();
-    toast(L==="ar"?"تجربتك المجانية بدأت — اختر خدمة":"Free trial started — pick a service");
-    S.view="dash";S.tab="start";render();return;
+    me.trial=true;
+    const done=()=>{toast(L==="ar"?"تجربتك المجانية بدأت — اختر خدمة":"Free trial started — pick a service");
+      S.view="dash";S.tab="start";render();};
+    if(LIVE){busy(el);persistMe().then(ok=>ok?done():render());return;}
+    store.save();done();return;
   }
 
   if(d.pay){S.flow.pay=d.pay;render();return;}
@@ -2022,17 +2323,20 @@ document.addEventListener("click",e=>{
     const me=store.me();
     if(!me){S.view="auth";S.auth={mode:"up",step:0};render();return;}
     const x=TOPUPS.find(y=>String(y.pay)===d.top);
-    if(x){me.credit=(me.credit||0)+x.get;store.save();
-      toast(`${t("creditAdded")} — ${nf(x.get)} ${t("riyal")}`);render();}
+    if(x){me.credit=(me.credit||0)+x.get;
+      const done=()=>{toast(`${t("creditAdded")} — ${nf(x.get)} ${t("riyal")}`);render();};
+      if(LIVE){busy(el);persistMe().then(ok=>ok?done():render());return;}
+      store.save();done();}
     return;
   }
 
   if(d.brief){
-    const o=store.d.orders.find(x=>x.id===d.brief);
-    if(o)copy(briefText(o),t("briefCopied"));
+    const o=findOrder(d.brief);
+    if(o)copy((LIVE&&o.brief)||briefText(o),t("briefCopied"));
     return;
   }
   if(d.savenote){
+    if(LIVE){liveSaveOrder(d.savenote,el);return;}
     const o=store.d.orders.find(x=>x.id===d.savenote);
     if(o){
       const ni=document.querySelector(`[data-note="${d.savenote}"]`);
@@ -2076,6 +2380,7 @@ document.addEventListener("click",e=>{
       Object.keys(f.a).forEach(k=>{if(!seen.has(k))delete f.a[k];});
       const mq=flowQs().find(q=>q.ty==="menu");
       if(mq&&Array.isArray(f.a[mq.k])){const ok=new Set(menuItems(mq,f.a).map(o=>o.v));f.a[mq.k]=f.a[mq.k].filter(v=>ok.has(v));}
+      if(LIVE){liveSend(f,route,el);return;}
       if(!me.profile){me.profile={biz:f.a.biz,offer:f.a.offer,who:f.a.who,edge:f.a.edge};}
       if(f.pay==="free")me.trialUsed=true;
       if(f.pay==="credit")me.credit=(me.credit||0)-route.amt;
@@ -2095,17 +2400,23 @@ document.addEventListener("click",e=>{
       if(!n){a.err=t("badName");render();return;}
       if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(m)){a.err=t("badEmail");render();return;}
       if(!/^5\d{8}$/.test(p)){a.err=t("badPhone");render();return;}
+      if(LIVE){a.email=m.toLowerCase();liveSendCode(a,el);return;}
       if(store.d.users.some(u=>u.email===m.toLowerCase())){
         a.err=L==="ar"?"هذا البريد مسجّل — ادخل بدل ما تسجّل":"That email is registered — sign in instead";render();return;}
       a.err=null;a.eCode=code6();a.pCode=code6();a.step=1;render();return;
     }
     if(d.a==="submitIn"){
       const m=$("#a-mail").value.trim().toLowerCase();a.email=m;
+      if(LIVE){
+        if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(m)){a.err=t("badEmail");render();return;}
+        liveSendCode(a,el);return;
+      }
       const u=store.d.users.find(x=>x.email===m);
       if(!u){a.err=L==="ar"?"ما لقينا حساباً بهذا البريد":"No account with that email";render();return;}
       a.found=u;a.phone=u.phone;a.err=null;a.eCode=code6();a.pCode=code6();a.step=1;render();return;
     }
     if(d.a==="verify1"||d.a==="verify2"){doVerify();return;}
+    if(d.a==="resend1"&&LIVE){liveSendCode(a,el).then(ok=>{if(ok)toast(L==="ar"?"أُرسل رمز جديد":"New code sent");});return;}
     if(d.a==="resend1"){a.eCode=code6();a.err=null;render();toast(L==="ar"?"أُرسل رمز جديد":"New code sent");return;}
     if(d.a==="resend2"){a.pCode=code6();a.err=null;render();toast(L==="ar"?"أُرسل رمز جديد":"New code sent");return;}
   }
@@ -2149,8 +2460,8 @@ document.addEventListener("keydown",e=>{
 /* ===================== 11. BOOT ===================== */
 store.load();
 L=store.d.lang==="en"?"en":"ar";
-if(store.me()){S.view="dash";}
-if(!store.d.users.length){
+if(!LIVE&&store.me()){S.view="dash";}
+if(!LIVE&&!store.d.users.length){
   /* one example client + one in-flight request, so the desk is never an empty shell */
   const u={id:"u-demo",name:"سارة العتيبي",email:"sara@rawaq.example",phone:"512345678",
            date:today(),plan:"three",trial:false,trialUsed:true,credit:5500,
@@ -2164,6 +2475,7 @@ if(!store.d.users.length){
   store.save();
 }
 render();
+if(LIVE)liveBoot();
 </script>
 
 
