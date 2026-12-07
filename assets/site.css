@@ -176,3 +176,18 @@ html,body{max-width:100%}
 .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
 .reveal.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}*{scroll-behavior:auto}}
+
+/* 11 قلم على الرئيسية — الهوية المعتمدة: الفحم #1C1C1C، العظمي #EDE6D8، الأحمر لمسة فقط ولا يُكتب به الشعار */
+.pen11{background:#1C1C1C;color:#EDE6D8;padding:96px 0;border-top:3px solid #B3261E}
+.pen11-in{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:56px;align-items:center}
+.pen11-k{display:block;color:#C4BCAE;font-size:.88rem;font-weight:500;letter-spacing:0}
+.pen11 h2{font-family:"Readex Pro","Alexandria",sans-serif;font-weight:600;font-size:clamp(26px,3.4vw,40px);line-height:1.4;margin:12px 0 14px;color:#EDE6D8}
+.pen11 p{color:#C4BCAE;max-width:58ch}
+.pen11-act{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.pen11-btn{background:#EDE6D8;color:#1C1C1C}
+.pen11-btn:hover{background:#F6F1E7}
+.pen11-out{color:#EDE6D8;box-shadow:inset 0 0 0 1px rgba(237,230,216,.4)}
+.pen11-out:hover{background:rgba(237,230,216,.08)}
+.pen11-logo{display:block;color:#EDE6D8;line-height:0}
+.pen11-logo svg{height:220px;width:auto;display:block}
+@media (max-width:760px){.pen11{padding:64px 0}.pen11-in{grid-template-columns:1fr;gap:36px}.pen11-logo{order:-1}.pen11-logo svg{height:132px}}
