@@ -191,3 +191,86 @@ html,body{max-width:100%}
 .pen11-logo{display:block;color:#EDE6D8;line-height:0}
 .pen11-logo svg{height:220px;width:auto;display:block}
 @media (max-width:760px){.pen11{padding:64px 0}.pen11-in{grid-template-columns:1fr;gap:36px}.pen11-logo{order:-1}.pen11-logo svg{height:132px}}
+
+/* =====================================================================
+   Worlds (8 Dec 2026) — the home hero carries the three tracks and 11 قلم as four living models.
+   Same method as puretk.sa, its own palette: light worlds with a Pure-blue signal, and 11 قلم in its own bone and ink.
+   ===================================================================== */
+:root{
+  --world-media-dark:#EEF3FB; --world-media-mid:#D5E2F7; --world-media-light:#061A40; --world-media-accent:#0B5CFF;
+  --world-launch-dark:#F1F4F8; --world-launch-mid:#DCE3EE; --world-launch-light:#061A40; --world-launch-accent:#0B5CFF;
+  --world-ai-dark:#EAF1FF; --world-ai-mid:#CCDCFF; --world-ai-light:#061A40; --world-ai-accent:#0B5CFF;
+  --world-pen-dark:#F3EFE7; --world-pen-mid:#E4DCCC; --world-pen-light:#1C1C1C; --world-pen-accent:#B3261E;
+  --w-dark:var(--world-media-dark); --w-mid:var(--world-media-mid); --w-light:var(--world-media-light); --w-accent:var(--world-media-accent);
+}
+.hero.worlds{padding:0;overflow:hidden;background-color:var(--w-dark);background-image:radial-gradient(80% 70% at 30% 70%,var(--w-mid) 0%,var(--w-dark) 72%);color:var(--w-light)}
+.hero.worlds::before,.hero.worlds::after{display:none}
+.worlds .w-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px;align-items:center;padding-block:40px 32px;min-height:calc(100svh - 84px)}
+.worlds h1{font-size:1.05rem;font-weight:600;line-height:1.6;max-width:none;margin:0;color:var(--w-light);opacity:.8}
+.worlds .lead{margin-top:4px;color:var(--w-light);opacity:.75;font-size:.98rem}
+.w-panels{margin-top:28px}
+.w-name{font-family:"Readex Pro","Alexandria",sans-serif;font-size:clamp(2.6rem,3.6vw + 1rem,4.4rem);font-weight:600;line-height:1.2;color:var(--w-light)}
+.w-line{margin-top:18px;font-size:1.08rem;line-height:1.75;max-width:40ch;color:var(--w-light);opacity:.88}
+.w-chips{list-style:none;margin:24px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.w-chips li{padding:4px 14px;border:1px solid color-mix(in oklab,var(--w-light) 45%,transparent);border-radius:999px;font-size:.88rem;color:var(--w-light)}
+.w-chips li.is-kind{background:var(--w-accent);border-color:var(--w-accent);color:#fff;font-weight:600}
+.worlds .btn{margin-top:30px;background:var(--w-light);color:var(--w-dark)}
+.worlds .btn:hover{background:var(--w-accent);color:#fff}
+.w-stage-wrap{position:relative;display:grid;gap:16px}
+.w-ghost{position:absolute;inset-inline:0;top:2%;margin:0;text-align:center;font-family:"Readex Pro","Alexandria",sans-serif;font-weight:600;font-size:clamp(4rem,9vw,8.5rem);line-height:1.5;white-space:nowrap;color:var(--w-light);opacity:.07;pointer-events:none}
+.w-stage{position:relative;list-style:none;margin:0;padding:0;height:min(56vh,540px);min-height:360px;touch-action:pan-y;user-select:none}
+.w-item{--iw:min(460px,64%);position:absolute;bottom:2%;left:calc(50% - var(--iw)/2);width:var(--iw);transform-origin:50% 100%;cursor:pointer}
+.w-item img{width:100%;height:auto;pointer-events:none}
+.w-item .w-fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.w-stage.is-drag,.w-stage.is-drag .w-item{cursor:grabbing}
+.w-ctrl{display:flex;align-items:center;justify-content:center;gap:24px}
+.w-arrow{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;border:1px solid var(--w-light);background:transparent;color:var(--w-light);cursor:pointer;transition:background-color .2s,color .2s}
+.w-arrow:hover{background:var(--w-light);color:var(--w-dark)}
+.w-arrow:focus-visible,.w-tab:focus-visible{outline:2px solid var(--w-accent);outline-offset:3px}
+.w-count{margin:0;min-width:5ch;text-align:center;color:var(--w-light);font-size:.9rem}
+.w-tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 18px}
+.w-tab{min-height:44px;padding-inline:8px;background:none;border:0;border-bottom:2px solid transparent;color:var(--w-light);opacity:.7;font:inherit;font-size:.92rem;cursor:pointer;transition:opacity .2s,border-color .2s}
+.w-tab:hover{opacity:1}
+.w-tab[aria-selected="true"]{opacity:1;font-weight:600;border-bottom-color:var(--w-accent)}
+/* the arrows and tabs stay put: every panel shares one cell */
+@media (min-width:60.01rem){
+  .js-worlds .w-panels{display:grid}
+  .js-worlds .w-panel{grid-area:1/1}
+  .js-worlds .w-panel[hidden]{display:block!important;visibility:hidden}
+}
+/* each model breathes on its pedestal */
+.w-item>img,.w-item>canvas{animation:w-float 5.6s ease-in-out infinite alternate}
+.w-item[data-i="1"]>img,.w-item[data-i="1"]>canvas{animation-delay:-1.4s;animation-duration:6.2s}
+.w-item[data-i="2"]>img,.w-item[data-i="2"]>canvas{animation-delay:-2.8s;animation-duration:5.2s}
+.w-item[data-i="3"]>img,.w-item[data-i="3"]>canvas{animation-delay:-4.1s;animation-duration:6.6s}
+@keyframes w-float{from{transform:translateY(0)}to{transform:translateY(-10px)}}
+@media (prefers-reduced-motion:reduce){.w-item>img,.w-item>canvas{animation:none}}
+/* without script: the four models sit in one row, the first world's text shows */
+.worlds:not(.js-worlds) .w-stage{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:end;height:auto;min-height:0}
+.worlds:not(.js-worlds) .w-item{position:static;width:auto}
+.worlds:not(.js-worlds) .w-ctrl,.worlds:not(.js-worlds) .w-tabs{display:none}
+/* the header follows the world on the home page */
+.brand .logo-dark{display:none}
+body:has(.js-worlds) .site-header{background:color-mix(in oklab,var(--w-dark) 88%,transparent);border-bottom-color:color-mix(in oklab,var(--w-light) 14%,transparent)}
+body:has(.js-worlds) .site-header .nav a{color:var(--w-light)}
+body:has(.js-worlds) .site-header .nav a:hover,body:has(.js-worlds) .site-header .nav a[aria-current=page]{background:color-mix(in oklab,var(--w-light) 8%,transparent);color:var(--w-light)}
+body:has(.js-worlds) .site-header .nav .btn{background:var(--w-accent);color:#fff}
+body:has(.js-worlds) .site-header .nav .lab{border-color:color-mix(in oklab,var(--w-light) 35%,transparent)}
+body:has(.js-worlds) .menu-btn span{background:var(--w-light)}
+html.w-tone-light body:has(.js-worlds) .brand .logo-white{display:none}
+html.w-tone-light body:has(.js-worlds) .brand .logo-dark{display:block}
+@media (max-width:900px){body:has(.js-worlds) .nav{background:var(--w-dark)}}
+/* the figures move to a strip under the hero */
+.facts-strip{padding:40px 0 24px;background:var(--navy)}
+.facts-strip .stats{margin-top:0}
+@media (max-width:60rem){
+  .worlds .w-grid{grid-template-columns:minmax(0,1fr);gap:20px;padding-block:20px 32px;min-height:0}
+  .w-stage-wrap{order:-1}
+  .w-panels{margin-top:16px}
+  .w-stage{height:330px;min-height:0}
+  .w-item{--iw:min(310px,68%)}
+  .w-ghost{font-size:clamp(3rem,15vw,5rem)}
+  .w-tabs{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;scroll-snap-type:x mandatory}
+  .w-tab{flex-shrink:0;scroll-snap-align:start}
+  .worlds:not(.js-worlds) .w-stage{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
