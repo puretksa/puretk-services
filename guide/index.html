@@ -21,12 +21,14 @@
 <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/site.css">
 <style>
+.gx-grid .fields{grid-template-columns:repeat(2,minmax(0,1fr))}.gx-grid .field{min-width:0}.gx-grid .field input,.gx-grid .field select,.gx-grid .field textarea{width:100%;min-width:0;box-sizing:border-box}.gx-grid .field.full{grid-column:1/-1}
 .gx-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:48px;align-items:start}
 .gx-list{list-style:none;margin-top:18px}
 .gx-list li{display:flex;gap:16px;padding:14px 0;border-bottom:1px solid var(--hair);color:var(--soft)}
 .gx-list b{color:var(--sky);min-width:2.2em;font-weight:600}
 .gx-chk{display:flex;gap:10px;align-items:flex-start;margin-top:14px;font-size:.9rem;line-height:1.8;color:var(--soft);cursor:pointer}
 .gx-chk input{flex:0 0 18px;width:18px;height:18px;margin-top:5px;accent-color:var(--blue)}
+.gx-multi{display:grid;grid-template-columns:1fr;gap:0}.gx-multi .gx-chk{margin-top:8px}.gx-err{color:#ff8a8a;font-size:.85rem;margin-top:8px;display:none}
 .gx-note{font-size:.8rem;color:var(--dim);margin-top:14px;line-height:1.9}
 .gx-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
 .gx-cards a{display:block;border:1px solid var(--hair);border-radius:var(--r);padding:24px;background:var(--card);color:#fff}
@@ -58,13 +60,13 @@
 <section class="page-head"><div class="wrap">
 <div class="crumbs"><a href="/">الرئيسية</a> / دليل مجاني</div>
 <h1>5 مهام يسلّمها المدير للذكاء الاصطناعي هذا الأسبوع</h1>
-<p>دليل عملي مجاني (PDF، 8 صفحات) بأوامر جاهزة للنسخ، لكل مهمة سبب ونتيجة. اكتب بريدك ويصلك فوراً.</p>
+<p>دليل عملي مجاني (PDF، 8 صفحات) بأوامر جاهزة للنسخ، لكل مهمة سبب ونتيجة. املأ بياناتك وحمّله فوراً.</p>
 </div></section>
 <section><div class="wrap gx-grid">
 <div><h2 style="font-size:1.5rem;font-weight:600">ماذا في الدليل؟</h2>
 <ul class="gx-list"><li><b>01</b><span>ملخص الصباح: ما يحتاج قرارك اليوم في 10 أسطر.</span></li><li><b>02</b><span>من اجتماع إلى قائمة مهام بالأسماء والمواعيد.</span></li><li><b>03</b><span>الفواتير المتأخرة: أولويات ومسودات تذكير.</span></li><li><b>04</b><span>اسأل أرقامك: تحليل ملف المبيعات ومخطط الاتجاه.</span></li><li><b>05</b><span>مسودة عرض السعر من آخر عرض أرسلته.</span></li><li><b>+</b><span>فصل خاص عن <span class="ltr">Claude Duet</span>.</span></li></ul></div>
 <div class="form-card">
-<form action="https://api.web3forms.com/submit" method="POST">
+<form action="https://api.web3forms.com/submit" method="POST" id="gform">
 <input type="hidden" name="access_key" value="af292555-a4c8-4ce2-acbc-2f9631ea6d0f">
 <input type="hidden" name="subject" value="puretk.com.sa — تسجيل دليل 5 مهام">
 <input type="hidden" name="from_name" value="puretk.com.sa guide">
@@ -74,16 +76,21 @@
 <h2 style="font-size:1.25rem;font-weight:600;margin-bottom:6px">احصل على الدليل</h2>
 <div class="fields">
 <div class="field full"><label for="g-name">الاسم *</label><input id="g-name" name="الاسم" required autocomplete="name"></div>
-<div class="field full"><label for="g-email">البريد الإلكتروني *</label><input id="g-email" name="email" type="email" required autocomplete="email" dir="ltr"></div>
-<div class="field full"><label for="g-org">الجهة (اختياري)</label><input id="g-org" name="الجهة" autocomplete="organization"></div>
+<div class="field"><label for="g-email">البريد الإلكتروني *</label><input id="g-email" name="email" type="email" required autocomplete="email" dir="ltr"></div>
+<div class="field"><label for="g-phone">الجوال *</label><input id="g-phone" name="الجوال" type="tel" inputmode="tel" required autocomplete="tel" dir="ltr" placeholder="05xxxxxxxx" pattern="^(\+?966|0)?5[0-9]{8}$" title="رقم جوال سعودي مثل 05xxxxxxxx"></div>
+<div class="field"><label for="g-org">الجهة *</label><input id="g-org" name="الجهة" required autocomplete="organization"></div>
+<div class="field"><label for="g-role">دورك *</label><select id="g-role" name="الدور" required><option value="">اختر</option><option>مالك أو مؤسس</option><option>مدير تنفيذي</option><option>مدير قسم</option><option>موظف</option><option>طالب أو باحث عن عمل</option></select></div><div class="field"><label for="g-sector">قطاع جهتك *</label><select id="g-sector" name="القطاع" required><option value="">اختر</option><option>تجزئة</option><option>مطاعم وضيافة</option><option>عقار وإدارة مرافق</option><option>صحة</option><option>تعليم وتدريب</option><option>خدمات مهنية</option><option>تقنية</option><option>جهة حكومية أو شبه حكومية</option><option>أخرى</option></select></div><div class="field"><label for="g-size">حجم الجهة *</label><select id="g-size" name="حجم الجهة" required><option value="">اختر</option><option>1–10</option><option>11–50</option><option>51–200</option><option>أكثر من 200</option></select></div><div class="field full"><span class="lbl">ما الذي يهمك أكثر؟ (اختر واحداً أو أكثر) *</span><div class="gx-multi" id="g-int"><label class="gx-chk"><input type="checkbox" name="الاهتمامات" value="أتمتة الأعمال بالذكاء الاصطناعي"><span>أتمتة الأعمال بالذكاء الاصطناعي</span></label><label class="gx-chk"><input type="checkbox" name="الاهتمامات" value="الإنتاج الإعلاني بالذكاء الاصطناعي"><span>الإنتاج الإعلاني بالذكاء الاصطناعي</span></label><label class="gx-chk"><input type="checkbox" name="الاهتمامات" value="تدريب الفرق"><span>تدريب الفرق</span></label><label class="gx-chk"><input type="checkbox" name="الاهتمامات" value="تأسيس مشروع أو MVP"><span>تأسيس مشروع أو MVP</span></label><label class="gx-chk"><input type="checkbox" name="الاهتمامات" value="المواقف الذكية"><span>المواقف الذكية</span></label></div></div>
 </div>
 <label class="gx-chk"><input type="checkbox" name="موافقة_الدليل" value="نعم" required><span>أوافق على أن تستخدم بيور تيكنولوجيز اسمي وبريدي لإرسال هذا الدليل. (إلزامي)</span></label>
-<label class="gx-chk"><input type="checkbox" name="موافقة_التسويق" value="نعم"><span>أوافق على تلقي رسائل من بيور تيكنولوجيز عن أدلة وخدمات جديدة، ويمكنني إلغاء الاشتراك في أي وقت. (اختياري)</span></label>
+<label class="gx-chk"><input type="checkbox" name="موافقة_التسويق" value="نعم"><span>أوافق على تلقي رسائل من بيور تيكنولوجيز عن أدلة وخدمات جديدة عبر البريد والواتساب، ويمكنني إلغاء الاشتراك في أي وقت. (اختياري)</span></label>
+<p class="gx-err" id="gerr">اختر اهتماماً واحداً على الأقل.</p>
 <button class="btn" type="submit" style="width:100%;margin-top:18px">أرسل لي الدليل</button>
 <p class="gx-note">الجهة المسؤولة عن بياناتك: شركة بيور تيكنولوجيز، الرياض. نستخدم بياناتك للغرض الذي توافق عليه فقط، ولا نبيعها ولا نشاركها لأغراض تسويق طرف آخر. يمكنك طلب الاطلاع على بياناتك أو حذفها عبر <a class="ltr" href="mailto:info@puretk.sa">info@puretk.sa</a>. التفاصيل في <a href="/privacy.html">سياسة الخصوصية</a>.</p>
 </form></div>
 </div></section>
-<script>(function(){var p=new URLSearchParams(location.search),s=p.get('src')||p.get('utm_source');if(s)document.getElementById('gsrc').value=s.slice(0,40);})();</script>
+<script>(function(){var p=new URLSearchParams(location.search),s=p.get('src')||p.get('utm_source');if(s)document.getElementById('gsrc').value=s.slice(0,40);
+var f=document.getElementById('gform');f.addEventListener('submit',function(e){var n=f.querySelectorAll('#g-int input:checked').length;if(!n){e.preventDefault();document.getElementById('gerr').style.display='block';return}
+try{sessionStorage.setItem('pt_lead',JSON.stringify({email:f.email.value,name:f['الاسم'].value,src:document.getElementById('gsrc').value}))}catch(x){}});})();</script>
 </main>
 <footer class="site-footer"><div class="wrap">
 <div class="cols">

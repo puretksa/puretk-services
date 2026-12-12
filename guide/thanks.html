@@ -22,6 +22,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/site.css">
 <style>
+.gx-grid .fields{grid-template-columns:repeat(2,minmax(0,1fr))}.gx-grid .field{min-width:0}.gx-grid .field input,.gx-grid .field select,.gx-grid .field textarea{width:100%;min-width:0;box-sizing:border-box}.gx-grid .field.full{grid-column:1/-1}
 .gx-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:48px;align-items:start}
 .gx-list{list-style:none;margin-top:18px}
 .gx-list li{display:flex;gap:16px;padding:14px 0;border-bottom:1px solid var(--hair);color:var(--soft)}
@@ -62,6 +63,30 @@
 <p>حمّله الآن، وابدأ بمهمة واحدة هذا الأسبوع.</p>
 <a class="btn" style="margin-top:20px;display:inline-block" href="/assets/guide/Pure-Guide-5-AI-Tasks.pdf" download>حمّل الدليل (PDF)</a>
 </div></section>
+
+<section id="gift"><div class="wrap gx-grid">
+<div><small style="color:var(--sky);font-weight:600">هدية ثانية، مخصصة لك</small><h2 style="font-size:1.6rem;font-weight:600;margin-top:6px">أجب عن 3 أسئلة ونجهّز لك أوامر مخصصة لقطاعك وتحدّيك</h2>
+<p style="color:var(--soft);margin-top:10px">نقرأ إجابتك بأنفسنا، ونرسل لك أوامر جاهزة تناسب عملك تحديداً خلال يومي عمل.</p></div>
+<div class="form-card"><form action="https://api.web3forms.com/submit" method="POST" id="giftform">
+<input type="hidden" name="access_key" value="af292555-a4c8-4ce2-acbc-2f9631ea6d0f">
+<input type="hidden" name="subject" value="puretk.com.sa — طلب هدية مخصصة (دليل 5 مهام)">
+<input type="hidden" name="from_name" value="puretk.com.sa gift">
+<input type="hidden" name="redirect" value="https://puretk.com.sa/guide/thanks.html?gift=1">
+<input type="hidden" name="email" id="gf-email"><input type="hidden" name="الاسم" id="gf-name"><input type="hidden" name="المصدر" id="gf-src">
+<input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off">
+<div class="fields">
+<div class="field full" id="gf-emailwrap" style="display:none"><label for="gf-email2">بريدك الذي سجّلت به *</label><input id="gf-email2" type="email" dir="ltr"></div>
+<div class="field"><label for="gf-city">مدينتك *</label><input id="gf-city" name="المدينة" required></div>
+<div class="field"><label for="gf-ch">قناة التواصل المفضلة *</label><select id="gf-ch" name="قناة_التواصل" required><option value="">اختر</option><option>واتساب</option><option>بريد</option><option>اتصال</option></select></div>
+<div class="field full"><label for="gf-ch2">ما أكبر تحدٍّ في عملك الآن؟ *</label><textarea id="gf-ch2" name="أكبر_تحد" required maxlength="600" placeholder="مثال: نضيّع وقتاً طويلاً في الرد على استفسارات العملاء"></textarea></div>
+</div>
+<button class="btn" type="submit" style="width:100%;margin-top:18px">أرسل واحصل على هديتي</button>
+</form></div>
+</div></section>
+<section id="giftdone" style="display:none"><div class="wrap"><h2 style="font-size:1.5rem;font-weight:600">وصلتنا إجابتك</h2><p style="color:var(--soft);margin-top:8px">نجهّز هديتك المخصصة وتصلك خلال يومي عمل عبر القناة التي اخترتها.</p></div></section>
+<script>(function(){var q=new URLSearchParams(location.search);if(q.get('gift')){document.getElementById('gift').style.display='none';document.getElementById('giftdone').style.display='block';return}
+var d={};try{d=JSON.parse(sessionStorage.getItem('pt_lead')||'{}')}catch(e){}
+var e=document.getElementById('gf-email');if(d.email){e.value=d.email;document.getElementById('gf-name').value=d.name||'';document.getElementById('gf-src').value=d.src||''}else{var w=document.getElementById('gf-emailwrap'),i=document.getElementById('gf-email2');w.style.display='block';i.required=true;i.addEventListener('input',function(){e.value=i.value})}})();</script>
 <section><div class="wrap"><h2 style="font-size:1.5rem;font-weight:600">وبينما أنت هنا</h2>
 <div class="gx-cards">
 <a href="/transformation.html"><small>التحول الرقمي الذكي</small><h3>مهندسنا داخل فريقك</h3><p>نبني حل الذكاء الاصطناعي داخل أنظمة شركتك، ونشغّله في موقعك، ونقيس أثره بالأرقام.</p></a>
