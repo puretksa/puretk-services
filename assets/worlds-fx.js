@@ -49,12 +49,12 @@
       var g = x.createLinearGradient(sx - 40, 0, sx + 40, 0);
       g.addColorStop(0, 'rgba(255,255,255,0)'); g.addColorStop(0.5, 'rgba(255,255,255,0.22)'); g.addColorStop(1, 'rgba(255,255,255,0)');
       x.fillStyle = g; x.fillRect(470, 40, 260, 140);
-      x.fillStyle = 'rgba(120,170,255,' + (0.06 + 0.05 * Math.sin(t * 1.7)).toFixed(3) + ')'; x.fillRect(470, 40, 260, 140);
+      x.fillStyle = 'rgba(240,156,23,' + (0.06 + 0.05 * Math.sin(t * 1.7)).toFixed(3) + ')'; x.fillRect(470, 40, 260, 140);
       x.restore();
       /* the lens: a glint travels round the glass, the iris breathes */
       var a = t * 1.3;
       glow(x, 582 + Math.cos(a) * 26, 330 + Math.sin(a) * 26, 13, '255,255,255', 0.75);
-      glow(x, 582, 332, 30, '140,190,255', 0.12 + 0.08 * Math.sin(t * 2));
+      glow(x, 582, 332, 30, '248,196,120', 0.12 + 0.08 * Math.sin(t * 2));
       /* every take ends with a clap */
       var c = k > 5.1 ? Math.exp(-(k - 5.1) * 9) : 0;
       if (c > 0.02) { glow(x, 552, 525, 80 * (0.6 + c), '255,255,255', 0.9 * c); }
@@ -123,7 +123,7 @@
       rows.forEach(function (y, i) {
         for (var j = 0; j < 3; j++) {
           var on1 = rnd(Math.floor(t * 6) + i * 3 + j) > 0.45;
-          glow(x, 425 + j * 8, y, 6, (i + j) % 5 ? '90,160,255' : '80,230,150', on1 ? 0.95 : 0.15);
+          glow(x, 425 + j * 8, y, 6, (i + j) % 5 ? '240,156,23' : '80,230,150', on1 ? 0.95 : 0.15);
         }
       });
       /* thoughts travel along the traces into the chip */
@@ -132,7 +132,7 @@
         for (var w = 0; w < 3; w++) {
           var rr = 420 - ((t * 140 + w * 140) % 420);
           var g = tx.createRadialGradient(530, 565, Math.max(0, rr - 28), 530, 565, rr + 28);
-          g.addColorStop(0, 'rgba(120,190,255,0)'); g.addColorStop(0.5, 'rgba(150,210,255,1)'); g.addColorStop(1, 'rgba(120,190,255,0)');
+          g.addColorStop(0, 'rgba(240,156,23,0)'); g.addColorStop(0.5, 'rgba(248,196,120,1)'); g.addColorStop(1, 'rgba(240,156,23,0)');
           tx.fillStyle = g; tx.fillRect(0, 0, 800, 800);
         }
         tx.globalCompositeOperation = 'destination-in'; tx.drawImage(mask, 0, 0); tx.globalCompositeOperation = 'source-over';
@@ -140,8 +140,8 @@
       }
       /* the chip glows with each arrival */
       var beat = 0.5 + 0.5 * Math.sin(t * 2.6);
-      glow(x, 530, 560, 120, '60,130,255', 0.18 + 0.22 * beat);
-      glow(x, 530, 556, 40, '170,215,255', 0.25 + 0.3 * beat);
+      glow(x, 530, 560, 120, '240,156,23', 0.18 + 0.22 * beat);
+      glow(x, 530, 556, 40, '248,196,120', 0.25 + 0.3 * beat);
     };
   };
 
