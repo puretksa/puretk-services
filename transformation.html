@@ -16,11 +16,13 @@
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="stylesheet" href="/assets/fonts/fonts.css">
 <link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/home.css?v=1">
+<link rel="stylesheet" href="/assets/track.css?v=1">
 </head>
 <body>
 <a href="#main" class="hp skip">تخطَّ إلى المحتوى</a>
 <header class="site-header"><div class="wrap">
-<a class="brand" href="/" aria-label="بيور تيكنولوجيز — الرئيسية"><img src="/assets/logo-en-white.svg" alt="Pure Technologies" width="104" height="73"></a>
+<a class="brand" href="/" aria-label="بيور تيكنولوجيز — الرئيسية"><img class="logo-white" src="/assets/logo-en-white.svg" alt="Pure Technologies" width="104" height="73"><img class="logo-dark" src="/assets/logo-en.svg" alt="" width="104" height="73"></a>
 <button class="menu-btn" aria-label="القائمة" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
 <nav class="nav" id="nav">
 <a href="/">الرئيسية</a>
@@ -34,13 +36,17 @@
 </div></header>
 <main id="main">
 
-<section class="page-head"><div class="wrap">
+<section class="trk-hero" data-tone="graphite"><div class="wrap trk-in">
+<div class="trk-copy">
 <div class="crumbs"><a href="/">الرئيسية</a> / التحول الرقمي الذكي</div>
-<span class="eyebrow" style="margin-top:14px">03 · AI / SI Transformation</span>
-<h1>التحول الرقمي الذكي AI / SI — ذكاء اصطناعي يعمل داخل منشأتك</h1>
-<p>لا نسلّمك عرضاً تقديمياً ونمشي. مهندسونا يعملون داخل منشأتك، يفهمون سير العمل كما يجري فعلاً، ثم يبنون الحل الذكي ويشغّلونه حتى يحقق أثراً يُقاس.</p>
+<span class="trk-no"><bdi>03</bdi> · <span class="ltr">AI / SI Transformation</span></span>
+<h1>التحول الرقمي الذكي AI / SI<span class="trk-h-sub">ذكاء اصطناعي يعمل داخل منشأتك</span></h1>
+<p class="trk-p">لا نسلّمك عرضاً تقديمياً ونمشي. مهندسونا يعملون داخل منشأتك، يفهمون سير العمل كما يجري فعلاً، ثم يبنون الحل الذكي ويشغّلونه حتى يحقق أثراً يُقاس.</p>
+<div class="trk-foot"><p class="trk-count"><b>8</b><span>خدمات في المسار</span></p><a class="btn" href="/contact.html">ابدأ مشروعك</a></div>
+</div>
+<figure class="trk-fig"><img src="/assets/worlds/world-ai.webp" alt="مجسّم خادم وشريحة ذكاء اصطناعي بشعار بيور على قاعدة" width="800" height="800" fetchpriority="high" decoding="async"></figure>
 </div></section>
-<section><div class="wrap">
+<section class="trk-svcs" data-tone="graphite" aria-label="خدمات المسار"><div class="wrap">
 <div class="svc-grid"><article class="svc reveal" id="fde">
 <span class="num">01</span>
 <h3>المهندس الميداني المدمج (FDE)</h3>
@@ -99,7 +105,7 @@
 </article>
 </div>
 </div></section>
-<section><div class="wrap"><div class="cta reveal">
+<section class="trk-end" data-tone="carbon"><div class="wrap"><div class="cta reveal">
 <div><h2>تحتاج خدمة من التحول الرقمي الذكي؟</h2><p>اختر الخدمة من النموذج واكتب لنا التفاصيل، ونرجع لك خلال يومي عمل.</p></div>
 <a class="btn" href="/contact.html">ابدأ مشروعك</a>
 </div></div></section>
@@ -114,7 +120,7 @@
 </div>
 <div class="legal"><span>© <span id="yr">2026</span> شركة بيور تيكنولوجيز · السجل التجاري 7055160639 · الرقم الضريبي 315012081700003</span><span>حي الملقا، الرياض</span></div>
 </div></footer>
-<script src="/assets/site.js" defer></script>
+<script src="/assets/site.js" defer></script><script src="/assets/home-scroll.js?v=1" defer></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "4942decc78e548528b0a3aa844500405"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
