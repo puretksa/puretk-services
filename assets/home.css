@@ -1,0 +1,127 @@
+/* puretk.com.sa — home below the hero: worlds all the way down (28 Dec 2026).
+   Brand v4 only: Carbon #121416, Diamond #FBFAF7, Spark #F09C17 (text on light #9F650B), warm stones; 11 قلم keeps its own world.
+   Without script, on small screens and with reduced motion every scene is a plain stacked block. */
+
+/* ---------- tones ---------- */
+[data-tone=carbon]{--t-bg:#121416;--t-bg2:#24272A;--t-fg:#FBFAF7;--t-dim:rgba(251,250,247,.68);--t-line:rgba(251,250,247,.14);--t-acc:#F09C17;--t-acc-tx:#F09C17}
+[data-tone=graphite]{--t-bg:#24272A;--t-bg2:#3A3D41;--t-fg:#FBFAF7;--t-dim:rgba(251,250,247,.7);--t-line:rgba(251,250,247,.16);--t-acc:#F09C17;--t-acc-tx:#F09C17}
+[data-tone=diamond]{--t-bg:#F6F3EC;--t-bg2:#FBFAF7;--t-fg:#121416;--t-dim:#5D5B55;--t-line:#DDDBD3;--t-acc:#F09C17;--t-acc-tx:#9F650B}
+[data-tone=pen]{--t-bg:#F3EFE7;--t-bg2:#E4DCCC;--t-fg:#1C1C1C;--t-dim:#5A554C;--t-line:#D9CFBD;--t-acc:#B3261E;--t-acc-tx:#B3261E}
+
+/* ---------- the three tracks ---------- */
+.tw{position:relative;background:#121416}
+.tw-scene{position:relative;overflow:hidden;color:var(--t-fg);background:radial-gradient(70% 80% at 28% 60%,var(--t-bg2) 0%,var(--t-bg) 70%)}
+.tw-scene::after{content:"";position:absolute;inset:auto 0 0 0;height:1px;background:var(--t-line)}
+.tw-in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:56px;align-items:center;padding-block:96px}
+.tw-no{display:block;color:var(--t-acc-tx);font-size:.85rem;font-weight:600;letter-spacing:.02em}
+.tw-title{font-weight:800;font-size:clamp(2.4rem,4.6vw,4.4rem);line-height:1.15;margin:14px 0 10px;color:var(--t-fg)}
+.tw-sub{font-weight:600;font-size:clamp(1.05rem,1.4vw,1.3rem);color:var(--t-fg)}
+.tw-p{color:var(--t-dim);margin-top:10px;max-width:52ch;font-size:.98rem}
+.tw-list{list-style:none;margin:26px 0 0;padding:0;counter-reset:tw;border-top:1px solid var(--t-line)}
+.tw-list li{counter-increment:tw;border-bottom:1px solid var(--t-line)}
+.tw-list a{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:14px;align-items:baseline;padding:11px 0;color:var(--t-fg);font-size:.98rem;transition:color .2s,padding .25s}
+.tw-list a::before{content:counter(tw,decimal-leading-zero);font-weight:200;font-size:.82rem;color:var(--t-dim);min-width:2ch;direction:ltr}
+.tw-list a:hover{color:var(--t-acc-tx);padding-inline-start:6px}
+.tw-foot{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-top:26px;flex-wrap:wrap}
+.tw-count{display:flex;align-items:baseline;gap:10px;color:var(--t-dim);font-size:.9rem}
+.tw-count b{font-weight:200;font-size:3rem;line-height:1;color:var(--t-fg)}
+.tw-btn{background:var(--t-acc);color:#121416}
+[data-tone=diamond] .tw-btn:hover{background:#121416;color:#FBFAF7}
+.tw-fig{margin:0;position:relative;display:grid;place-items:center}
+.tw-fig::before{content:"";position:absolute;width:78%;aspect-ratio:1;border-radius:50%;background:radial-gradient(closest-side,color-mix(in oklab,var(--t-acc) 22%,transparent),transparent);filter:blur(10px)}
+[data-tone=diamond] .tw-fig::before{background:radial-gradient(closest-side,rgba(18,20,22,.07),transparent)}
+.tw-fig img{position:relative;width:min(560px,100%);height:auto;filter:drop-shadow(0 30px 40px rgba(0,0,0,.28))}
+.tw-rail{display:none}
+
+/* pinned mode: one stage, the scroll turns the worlds */
+.tw.is-pinned{height:calc(100svh + var(--n,3) * 115vh)}
+.tw.is-pinned .tw-sticky{position:sticky;top:0;height:100svh;overflow:hidden}
+.tw.is-pinned .tw-scene{position:absolute;inset:0;display:grid;align-items:center;padding-top:84px;opacity:var(--o,0);visibility:visible}
+.tw.is-pinned .tw-in{opacity:var(--c,1);transform:translateY(calc((1 - var(--c,1)) * 28px))}
+.tw.is-pinned .tw-scene.is-off{visibility:hidden}
+.tw.is-pinned .tw-scene::after{display:none}
+.tw.is-pinned .tw-in{padding-block:24px}
+@media (max-height:820px){.tw.is-pinned .tw-p{display:none}.tw.is-pinned .tw-title{font-size:clamp(2.2rem,4vw,3.4rem)}}
+.tw.is-pinned .tw-list li{--li:clamp(0,calc((var(--t,1) - .1 - var(--k) * .09) * 7),1);opacity:var(--li);transform:translateY(calc((1 - var(--li)) * 14px))}
+.tw.is-pinned .tw-list li:nth-child(1){--k:0}.tw.is-pinned .tw-list li:nth-child(2){--k:1}.tw.is-pinned .tw-list li:nth-child(3){--k:2}.tw.is-pinned .tw-list li:nth-child(4){--k:3}.tw.is-pinned .tw-list li:nth-child(5){--k:4}
+.tw.is-pinned .tw-fig img{transform:translateY(calc((.5 - var(--t,.5)) * 70px)) scale(calc(.9 + var(--t,.5) * .12)) rotate(calc((var(--t,.5) - .5) * 5deg));will-change:transform}
+.tw.is-pinned .tw-rail{display:flex;flex-direction:column;gap:14px;position:absolute;inset-inline-end:28px;top:50%;transform:translateY(-50%);z-index:3}
+.tw-rail a{display:flex;align-items:center;gap:10px;flex-direction:row-reverse;color:var(--r-fg,#FBFAF7);font-size:.78rem;opacity:.55;transition:opacity .25s}
+.tw-rail a i{width:8px;height:8px;border-radius:50%;border:1.5px solid currentColor;transition:background .25s,transform .25s}
+.tw-rail a span{opacity:0;transition:opacity .25s}
+.tw-rail a:hover span,.tw-rail a:focus-visible span,.tw-rail a.is-on span{opacity:1}
+.tw-rail a.is-on{opacity:1}
+.tw-rail a.is-on i{background:#F09C17;border-color:#F09C17;transform:scale(1.3)}
+
+/* ---------- refining: the way we work ---------- */
+.refine{background:var(--t-bg);color:var(--t-fg);padding:120px 0 128px}
+.refine .eyebrow{color:var(--t-acc-tx)}
+.refine h2{font-weight:800;font-size:clamp(2rem,3.4vw,3.2rem);line-height:1.2;margin-top:10px;color:var(--t-fg)}
+.refine-line{position:relative;height:2px;background:var(--t-line);margin:64px 0 0;border-radius:2px}
+.refine-fill{position:absolute;inset-block:0;inset-inline-start:0;width:calc(var(--rp,1) * 100%);background:linear-gradient(to left,#121416,#F09C17);border-radius:2px}
+[dir=rtl] .refine-fill{background:linear-gradient(to left,#121416,#F09C17)}
+.refine-steps{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(4,1fr);gap:28px}
+.refine-step{position:relative;padding-top:34px}
+.refine-dot{position:absolute;top:-7px;inset-inline-start:0;width:14px;height:14px;border-radius:50%;background:var(--t-bg);border:2px solid #121416;transition:background .3s,border-color .3s,transform .3s}
+.refine-step.is-lit .refine-dot{background:#F09C17;border-color:#F09C17;transform:scale(1.15)}
+.refine-n{display:block;font-weight:200;font-size:2.6rem;line-height:1;color:var(--t-dim);transition:color .3s}
+.refine-step.is-lit .refine-n{color:var(--t-fg)}
+.refine-step h3{font-weight:700;font-size:1.3rem;margin:14px 0 6px;color:var(--t-fg)}
+.refine-step p{color:var(--t-dim);font-size:.95rem}
+
+/* ---------- the 11 قلم world ---------- */
+.penw{background:radial-gradient(70% 90% at 25% 55%,var(--t-bg2) 0%,var(--t-bg) 72%);color:var(--t-fg);padding:104px 0;border-top:3px solid var(--t-acc)}
+.penw-in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:56px;align-items:center}
+.penw-k{display:block;color:var(--t-dim);font-size:.88rem;font-weight:500}
+.penw-logo{display:inline-block;color:var(--t-fg);line-height:0;margin:22px 0 4px}
+.penw-logo svg{height:120px;width:auto;display:block}
+.penw h2{font-family:"Readex Pro","Alexandria",sans-serif;font-weight:600;font-size:clamp(1.7rem,3vw,2.6rem);line-height:1.35;margin:18px 0 12px;color:var(--t-fg)}
+.penw p{color:var(--t-dim);max-width:54ch}
+.penw-act{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.penw-btn{background:#1C1C1C;color:#F3EFE7}
+.penw-btn:hover{background:var(--t-acc);color:#F3EFE7}
+.penw-out{background:transparent;color:#1C1C1C;box-shadow:inset 0 0 0 1px rgba(28,28,28,.35)}
+.penw-out:hover{background:rgba(28,28,28,.06);color:#1C1C1C}
+.penw-fig{margin:0;display:grid;place-items:center}
+.penw-fig img{width:min(540px,100%);height:auto;filter:drop-shadow(0 26px 34px rgba(60,40,20,.22));transform:translateY(calc((.5 - var(--pp,.5)) * 50px))}
+
+/* ---------- proof + start ---------- */
+.proof{background:radial-gradient(60% 80% at 80% 0%,#24272A 0%,#121416 70%);color:#FBFAF7;padding:104px 0 112px}
+.proof-stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid rgba(251,250,247,.14);border-bottom:1px solid rgba(251,250,247,.14)}
+.proof-stats>div{padding:30px 22px;display:flex;flex-direction:column;gap:6px}
+.proof-stats>div+div{border-inline-start:1px solid rgba(251,250,247,.14)}
+.proof-stats b{font-weight:200;font-size:clamp(1.9rem,3.2vw,2.8rem);line-height:1.2;color:#FBFAF7}
+.proof-stats>div>span{color:rgba(251,250,247,.66);font-size:.9rem}
+.proof-cta{margin-top:64px;display:flex;align-items:center;justify-content:space-between;gap:28px;flex-wrap:wrap}
+.proof-cta h2{font-weight:800;font-size:clamp(1.9rem,3.4vw,3rem);line-height:1.25}
+.proof-cta p{color:rgba(251,250,247,.7);margin-top:8px;max-width:56ch}
+
+/* ---------- the header follows whatever world is under it ---------- */
+html.h-on body .site-header{background:color-mix(in oklab,var(--h-bg) 95%,transparent);border-bottom-color:color-mix(in oklab,var(--h-fg) 14%,transparent);transition:background-color .3s}
+html.h-on body .site-header .nav a{color:var(--h-fg)}
+html.h-on body .site-header .nav a:hover,html.h-on body .site-header .nav a[aria-current=page]{background:color-mix(in oklab,var(--h-fg) 8%,transparent);color:var(--h-fg)}
+html.h-on body .site-header .nav .btn{background:var(--h-acc);color:#121416}
+html.h-on body .site-header .nav .lab{border-color:color-mix(in oklab,var(--h-fg) 35%,transparent)}
+html.h-on body .menu-btn span{background:var(--h-fg)}
+html.h-on.h-light body .brand .logo-white{display:none}
+html.h-on.h-light body .brand .logo-dark{display:block}
+html.h-on.h-dark body .brand .logo-white{display:block}
+html.h-on.h-dark body .brand .logo-dark{display:none}
+@media (max-width:900px){html.h-on body .nav{background:var(--h-bg)}}
+
+/* ---------- small screens ---------- */
+@media (max-width:900px){
+  .tw-in,.penw-in{grid-template-columns:minmax(0,1fr);gap:24px;padding-block:64px}
+  .tw-fig{order:-1}.tw-fig img{width:min(360px,80%)}
+  .penw{padding:72px 0}.penw-fig{order:-1}.penw-fig img{width:min(340px,78%)}
+  .refine{padding:80px 0}
+  .refine-line{display:none}
+  .refine-steps{grid-template-columns:minmax(0,1fr);gap:0;border-inline-start:2px solid var(--t-line);margin-top:40px}
+  .refine-step{padding:0 0 30px;padding-inline-start:28px}
+  .refine-dot{top:6px;inset-inline-start:-8px}
+  .proof-stats{grid-template-columns:repeat(2,1fr)}
+  .proof-stats>div:nth-child(3){border-inline-start:0}
+  .proof-stats>div:nth-child(n+3){border-top:1px solid rgba(251,250,247,.14)}
+  .proof{padding:72px 0}
+}
+@media (prefers-reduced-motion:reduce){.tw-fig img,.penw-fig img{transform:none!important}.refine-dot,.refine-n,.tw-list a{transition:none}}

@@ -1,0 +1,48 @@
+/* puretk.com.sa — track pages as worlds (28 Dec 2026). Each track keeps the colour of its world on the home page:
+   media = carbon, entrepreneurship = diamond, transformation = graphite. Uses the tone variables of home.css. */
+.trk-hero{position:relative;overflow:hidden;color:var(--t-fg);background:radial-gradient(70% 90% at 26% 60%,var(--t-bg2) 0%,var(--t-bg) 70%)}
+.trk-in{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:48px;align-items:center;min-height:calc(88svh - 84px);padding-block:48px 64px}
+.trk-hero .crumbs{color:var(--t-dim);font-size:.85rem}
+.trk-hero .crumbs a{color:var(--t-dim)}
+.trk-hero .crumbs a:hover{color:var(--t-acc-tx)}
+.trk-no{display:block;margin-top:22px;color:var(--t-acc-tx);font-size:.85rem;font-weight:600}
+.trk-hero h1{font-weight:800;font-size:clamp(2rem,3.8vw,3.5rem);line-height:1.2;margin:12px 0 16px;color:var(--t-fg);max-width:18ch}
+.trk-hero h1 .trk-h-sub{display:block;font-weight:600;font-size:.42em;line-height:1.6;margin-top:12px;max-width:40ch}
+.trk-hero p.trk-p{color:var(--t-dim);max-width:56ch}
+.trk-foot{display:flex;align-items:center;gap:28px;margin-top:30px;flex-wrap:wrap}
+.trk-count{display:flex;align-items:baseline;gap:10px;color:var(--t-dim);font-size:.9rem}
+.trk-count b{font-weight:200;font-size:3.2rem;line-height:1;color:var(--t-fg)}
+.trk-hero .btn{background:var(--t-acc);color:#121416}
+.trk-hero[data-tone=diamond] .btn:hover{background:#121416;color:#FBFAF7}
+.trk-fig{margin:0;position:relative;display:grid;place-items:center}
+.trk-fig::before{content:"";position:absolute;width:80%;aspect-ratio:1;border-radius:50%;background:radial-gradient(closest-side,color-mix(in oklab,var(--t-acc) 22%,transparent),transparent);filter:blur(10px)}
+.trk-hero[data-tone=diamond] .trk-fig::before{background:radial-gradient(closest-side,rgba(18,20,22,.07),transparent)}
+.trk-fig img{position:relative;width:min(520px,100%);height:auto;filter:drop-shadow(0 30px 40px rgba(0,0,0,.28));transform:translateY(calc((.5 - var(--pp,.5)) * 60px)) rotate(calc((var(--pp,.5) - .5) * 4deg))}
+
+/* services: an editorial list in the same world */
+.trk-svcs{color:var(--t-fg);background:var(--t-bg);padding:24px 0 112px}
+.trk-svcs .svc-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 56px}
+.trk-svcs .svc{background:none;border:0;border-top:1px solid var(--t-line);border-radius:0;padding:30px 0 34px;display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:22px;align-content:start}
+.trk-svcs .svc:hover{background:none;border-color:var(--t-acc)}
+.trk-svcs .svc>*{grid-column:2}
+.trk-svcs .svc .num{grid-column:1;grid-row:1 / span 4;font-weight:200;font-size:2.4rem;line-height:1;color:var(--t-dim);direction:ltr;transition:color .25s}
+.trk-svcs .svc:hover .num{color:var(--t-acc-tx)}
+.trk-svcs .svc h3{margin:2px 0 8px;font-weight:700;font-size:1.2rem;color:var(--t-fg)}
+.trk-svcs .svc p{color:var(--t-dim)}
+.trk-svcs .svc .tags span{color:var(--t-fg);background:none;box-shadow:inset 0 0 0 1px var(--t-line)}
+.trk-svcs .svc a.ask{color:var(--t-acc-tx)}
+.trk-svcs .svc.feature{grid-column:1/-1;background:color-mix(in oklab,var(--t-acc) 10%,transparent);border-radius:20px;border-top:0;padding:30px 28px}
+
+/* closing */
+.trk-end{color:#FBFAF7;background:radial-gradient(60% 80% at 80% 0%,#24272A 0%,#121416 70%);padding:96px 0}
+.trk-end .cta{border:0;background:none;padding:0}
+.trk-end .cta h2{font-weight:800;font-size:clamp(1.8rem,3.2vw,2.8rem);line-height:1.25}
+.trk-end .cta p{color:rgba(251,250,247,.7)}
+
+@media (max-width:900px){
+  .trk-in{grid-template-columns:minmax(0,1fr);min-height:0;gap:16px;padding-block:28px 48px}
+  .trk-fig{order:-1}.trk-fig img{width:min(320px,76%)}
+  .trk-svcs .svc-grid{grid-template-columns:minmax(0,1fr)}
+  .trk-svcs{padding-bottom:72px}.trk-end{padding:72px 0}
+}
+@media (prefers-reduced-motion:reduce){.trk-fig img{transform:none}}
